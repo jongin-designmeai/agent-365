@@ -25,9 +25,12 @@
   <div class="wrap shell">
     <aside class="rail">{% include navigation.html %}</aside>
     <main id="main"{% if page.url == '/' %} class="landing"{% endif %}>
-      {% if page.step %}
+      {% if page.chapter %}
         {% assign index = page.chapter | minus: 1 %}
         {% assign chapter = site.data.chapters[index] %}
+        {% if page.step == nil or page.step == 1 %}{% assign scenario = chapter.scenario %}{% endif %}
+      {% endif %}
+      {% if page.step %}
         <nav class="crumb" aria-label="현재 위치">
           <a href="{{ '/' | relative_url }}">워크숍</a><span aria-hidden="true">/</span>
           <a class="crumb-chapter" href="{{ chapter.path | relative_url }}"><small>{{ page.chapter }}차시</small><span>{{ chapter.title }}</span></a>
@@ -46,7 +49,17 @@
         {% endif %}
       </header>
       {% if page.step %}<details id="step-index" class="step-index" hidden><summary>이 실습의 순서</summary><ol></ol></details>{% endif %}
-      <article>{{ content }}</article>
+      <article>
+        {% if scenario %}
+          <details class="chapter-scenario"{% unless page.step %} open{% endunless %}>
+            <summary>차시 시나리오 · {{ scenario.title | escape }}</summary>
+            <p><strong>{{ scenario.quote | escape }}</strong></p>
+            <p>{{ scenario.body | escape }}</p>
+            <p>{{ scenario.decision | escape }}</p>
+          </details>
+        {% endif %}
+        {{ content }}
+      </article>
       {% if page.step %}{% include step-turn.html %}{% endif %}
     </main>
   </div>
