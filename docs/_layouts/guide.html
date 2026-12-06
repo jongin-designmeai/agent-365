@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page.description | escape }}">
   <title>{% if page.step %}{{ page.chapter }}-{{ page.step }} · {% endif %}{{ page.title | escape }} · {{ site.title }}</title>
+  <script src="{{ '/assets/theme.js' | relative_url }}"></script>
+  <link rel="preload" href="{{ '/assets/fonts/PretendardVariable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="bar">
     <div class="wrap bar-inner">
-      <a class="brand" href="{{ '/' | relative_url }}"><span class="book" aria-hidden="true"></span>Agent 365 <span class="brand-sub">실습 가이드</span></a>
-      <a class="repo-link" href="https://github.com/jongin-designmeai/agent-365">GitHub ↗</a>
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/agent-365.svg' | relative_url }}" width="34" height="34" alt="">Agent 365 <span class="brand-sub">실습 가이드</span></a>
+      <div class="bar-tools"><a class="setup-link" href="{{ '/' | relative_url }}#before-you-start">실습 계정 안내</a><label class="theme-control" hidden><span>테마</span><select id="theme" aria-label="화면 테마"><option value="system">시스템</option><option value="light">밝게</option><option value="dark">어둡게</option></select></label></div>
     </div>
   </header>
   <details class="mobile-nav">
@@ -21,7 +23,7 @@
   </details>
   <div class="wrap shell">
     <aside class="rail">{% include navigation.html %}</aside>
-    <main id="main">
+    <main id="main"{% if page.url == '/' %} class="landing"{% endif %}>
       {% if page.chapter %}
         {% assign index = page.chapter | minus: 1 %}
         {% assign chapter = site.data.chapters[index] %}
@@ -42,6 +44,7 @@
           </dl>
         {% endif %}
       </header>
+      {% if page.step %}<details id="step-index" class="step-index" hidden><summary>이 실습의 순서</summary><ol></ol></details>{% endif %}
       <article>{{ content }}</article>
       {% if page.step %}{% include step-turn.html %}{% endif %}
     </main>

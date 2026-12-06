@@ -1,5 +1,5 @@
 <nav aria-label="차시 및 실습 단계">
-  <a class="home-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>워크숍 안내</a>
+  <a class="home-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>실습 시작</a>
   <ol class="chapters">
     {% for lab in site.data.chapters %}
       {% assign chapter = forloop.index %}
