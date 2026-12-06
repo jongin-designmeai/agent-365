@@ -96,9 +96,16 @@ table { display: block; max-width: 100%; overflow: auto; width: fit-content; bor
 th, td { border-bottom: 1px solid var(--line); padding: .58em .8em; text-align: left; vertical-align: top; }
 th { background: var(--panel); }
 figure { margin: 1.4rem 0 2rem; }
-.capture { display: block; position: relative; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px; box-shadow: var(--shadow); cursor: zoom-in; }
+.capture, .viewer-image {
+  background-color: var(--surface);
+  background-image: linear-gradient(120deg, rgb(48 156 251 / .32), rgb(98 115 239 / .16) 52%, rgb(153 90 236 / .32));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(6px, 1.2vw, 16px);
+}
+.capture { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; box-shadow: var(--shadow); cursor: zoom-in; }
 .capture img { display: block; max-width: 100%; max-height: 480px; width: auto; height: auto; margin: auto; }
-.capture span { position: absolute; right: 9px; bottom: 9px; color: #273578; background: #fff; border: 1px solid #bdc6dc; padding: 1px 7px; font-size: .77rem; border-radius: 5px; }
+.capture span { justify-self: end; color: var(--text); background: var(--surface); border: 1px solid var(--line); padding: 1px 7px; font-size: .77rem; border-radius: 5px; }
 figcaption { margin-top: 6px; color: var(--muted); font-size: .84rem; }
 dialog { width: min(1150px,94vw); max-height: 94vh; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 dialog::backdrop { background: rgb(9 14 33 / .84); }
@@ -153,6 +160,7 @@ dialog::backdrop { background: rgb(9 14 33 / .84); }
   .bar, .rail, .mobile-nav, .turn, .foot, .skip, .capture span, .step-index { display: none; }
   .shell { display: block; width: 100%; padding: 0; }
   figure { break-inside: avoid; }
+  .capture { background: transparent; padding: 0; border: 0; box-shadow: none; }
   body { color: black; background: white; font-size: 11pt; }
 }
 .step-kicker { display: inline-block; vertical-align: .12em; margin-right: .25em; padding: .25em .55em; border-radius: .45em; font-size: .64em; letter-spacing: 0; color: var(--active-ink); background: var(--hint); }
