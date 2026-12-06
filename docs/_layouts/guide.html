@@ -33,7 +33,7 @@
       {% if page.step %}
         <nav class="crumb" aria-label="현재 위치">
           <a href="{{ '/' | relative_url }}">워크숍</a><span aria-hidden="true">/</span>
-          <a class="crumb-chapter" href="{{ chapter.path | relative_url }}"><small>{{ page.chapter }}차시</small><span>{{ chapter.title }}</span></a>
+          <a href="{{ chapter.path | relative_url }}">{{ page.chapter }}차시 · {{ chapter.title }}</a>
         </nav>
       {% endif %}
       <header class="intro">
