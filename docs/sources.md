@@ -1,0 +1,22 @@
+---
+layout: guide
+title: 참고 자료
+permalink: /sources/
+description: 차시별 실습의 출처와 공식 가이드 화면을 확인합니다.
+---
+
+## 실습에 참고한 문서
+
+| 자료 | 워크숍에서 참고할 범위 |
+| --- | --- |
+| [Microsoft Agent 365 웹 가이드](https://microsoft.github.io/agent-365-guide/#overview) | 0장 제작, 1장 게시 승인·배포와 심화 액세스 정책, 2장 인벤토리, 3장 차단, 5~7장 보호·정책 평가·조사 |
+| [Microsoft Learning AB-650](https://microsoftlearning.github.io/AB-650T00_administer_microsoft_365_and_ai_services/Instructions/Labs/LP3/07-govern-agents-operate-ai.html#task-1-publish-one-pending-request-and-leave-another-pending) | Lab 2 SharePoint 과다 공유, Lab 4 사고 증거 해석, Lab 5 레이블과 DLP, Lab 7 에이전트 거버넌스. 각 차시에 해당 작업으로 연결되는 링크가 있습니다. |
+| [Microsoft Learning AB-6007](https://microsoftlearning.github.io/Administer-and-Secure-agents-with-Microsoft-Agent-365/Instructions/Labs/01-discover-govern-agents-template.html#task-1-discover-agents-across-the-tenant-using-agent-registry) | 실습 1 인벤토리·온보딩, 실습 2 신원 거버넌스, 실습 3 데이터 보호, 실습 4 감사·조사 |
+| Microsoft *Agent 365: Consolidated Playbook Set* | 강사 제공본 기준 5~17쪽 개요·Registry, 18~28쪽 사고·소유권, 29~42쪽 Agent Map·외부 플랫폼, 63~70쪽 로컬 발견, 72~78쪽 신원·온보딩 |
+| [Microsoft Learn 제품 설명서](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) | 각 차시의 관리 센터, 커넥터, 보고서 전용, Purview, 차단과 재게시 경로 |
+
+## 참고 화면과 이용 조건
+
+이 사이트의 단계별 화면 이미지는 [Microsoft의 Agent 365 가이드](https://github.com/microsoft/agent-365-guide/tree/977281b42913fb50cc10de96a2ac7e2703e42b09)에 실린 예시입니다. 원본 화면의 이름과 그룹은 예시 테넌트 값입니다. 실습에서는 팀 안내에 지정된 값과 배포 범위를 사용하세요. 각 화면 아래의 링크로 해당 원본 파일을 확인할 수 있습니다.
+
+© Microsoft Corporation. [MIT 라이선스 전문]({{ '/microsoft-images-license.txt' | relative_url }}). 워크숍의 모의 신고·금액·식별값은 교육용 예시입니다.
