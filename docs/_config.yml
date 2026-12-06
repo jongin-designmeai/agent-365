@@ -7,3 +7,5 @@ collections:
   steps:
     output: true
     permalink: /labs/:name/
+plugins:
+  - jekyll-redirect-from

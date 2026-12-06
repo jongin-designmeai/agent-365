@@ -1,4 +1,8 @@
-{% assign steps = site.steps | sort: 'path' %}
+{% assign steps = '' | split: '' %}
+{% for chapter in site.data.chapters %}
+  {% assign chapter_steps = site.steps | where: 'chapter', forloop.index | sort: 'step' %}
+  {% assign steps = steps | concat: chapter_steps %}
+{% endfor %}
 {% for item in steps %}
   {% if item.url == page.url %}
     {% assign back = forloop.index0 | minus: 1 %}
@@ -8,13 +12,13 @@
         <a href="{{ '/labs/publish/' | relative_url }}"><small>이전</small>1차시 실습 목록</a>
       {% else %}
         {% assign previous = steps[back] %}
-        <a href="{{ previous.url | relative_url }}"><small>이전 단계</small>{{ previous.chapter }}-{{ previous.step }}　{{ previous.title }}</a>
+        <a href="{{ previous.url | relative_url }}"><small>이전 실습</small>{{ previous.chapter }}-{{ previous.step }}　{{ previous.title }}</a>
       {% endif %}
       {% if forloop.last %}
         <a href="{{ '/sources/' | relative_url }}"><small>워크숍 마무리</small>참고 자료 →</a>
       {% else %}
         {% assign following = steps[next] %}
-        <a href="{{ following.url | relative_url }}"><small>다음 단계</small>{{ following.chapter }}-{{ following.step }}　{{ following.title }} →</a>
+        <a href="{{ following.url | relative_url }}"><small>다음 실습</small>{{ following.chapter }}-{{ following.step }}　{{ following.title }} →</a>
       {% endif %}
     </nav>
     {% break %}

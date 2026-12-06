@@ -153,3 +153,6 @@ dialog::backdrop { background: rgb(9 14 33 / .84); }
   figure { break-inside: avoid; }
   body { color: black; background: white; font-size: 11pt; }
 }
+.step-kicker { display: inline-block; vertical-align: .12em; margin-right: .25em; padding: .25em .55em; border-radius: .45em; font-size: .64em; letter-spacing: 0; color: var(--active-ink); background: var(--hint); }
+.step-index ol { list-style: none; padding-inline-start: .2em; }
+.step-index li + li { margin-top: .25em; }
