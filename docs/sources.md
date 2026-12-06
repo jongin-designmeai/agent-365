@@ -17,6 +17,8 @@ description: 차시별 실습의 출처와 공식 가이드 화면을 확인합�
 
 ## 참고 화면과 이용 조건
 
-이 사이트의 단계별 화면 이미지는 [Microsoft의 Agent 365 가이드](https://github.com/microsoft/agent-365-guide/tree/977281b42913fb50cc10de96a2ac7e2703e42b09)에 실린 예시입니다. 원본 화면의 이름과 그룹은 예시 테넌트 값입니다. 실습에서는 팀 안내에 지정된 값과 배포 범위를 사용하세요. 각 화면 아래의 링크로 해당 원본 파일을 확인할 수 있습니다.
+Copilot Studio, 관리 센터, Entra 등의 단계별 참고 화면은 [Microsoft의 Agent 365 가이드](https://github.com/microsoft/agent-365-guide/tree/977281b42913fb50cc10de96a2ac7e2703e42b09)에 실린 예시입니다. 원본 화면의 이름과 그룹은 예시 테넌트 값입니다. 실습에서는 팀 안내에 지정된 값과 배포 범위를 사용하세요. 각 화면 아래의 링크로 해당 원본 파일을 확인할 수 있습니다.
 
-© Microsoft Corporation. [MIT 라이선스 전문]({{ '/microsoft-images-license.txt' | relative_url }}). 워크숍의 모의 신고·금액·식별값은 교육용 예시입니다.
+Purview의 레이블 생성·DLP 시뮬레이션 화면은 [Microsoft Learn의 레이블 생성 문서](https://learn.microsoft.com/en-us/purview/create-sensitivity-labels)와 [DLP 시뮬레이션 안내](https://learn.microsoft.com/en-us/purview/dlp-simulation-mode-learn)에서 가져왔습니다. Screenshots used with permission from Microsoft. [Microsoft 화면 사용 안내](https://www.microsoft.com/en-us/legal/intellectualproperty/permissions)
+
+Microsoft Agent 365 가이드의 스크린샷 © Microsoft Corporation. [해당 저장소의 MIT 라이선스 전문]({{ '/microsoft-images-license.txt' | relative_url }}). 워크숍의 모의 신고·금액·식별값은 교육용 예시입니다.

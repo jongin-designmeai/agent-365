@@ -1,0 +1,11 @@
+{% assign steps = site.steps | where: 'chapter', page.chapter | sort: 'step' %}
+<h2>실습 단계</h2>
+<ol class="lesson-list">
+  {% for item in steps %}
+    <li><a href="{{ item.url | relative_url }}">
+      <b class="number">{{ item.chapter }}-{{ item.step }}</b>
+      <span><strong>{{ item.title }}</strong><span class="hint">{{ item.description }}</span></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a></li>
+  {% endfor %}
+</ol>

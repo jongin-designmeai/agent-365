@@ -1,8 +1,10 @@
+{% assign image_path = '/assets/img/' | append: include.file | relative_url %}
 <figure>
-  {% assign image_path = '/assets/img/' | append: include.file | relative_url %}
-  <a href="{{ image_path }}"><img src="{{ image_path }}" alt="{{ include.caption | escape }}" loading="lazy"></a>
-  <figcaption>
-    {{ include.caption }} ·
-    {% if include.credit == 'workshop' %}워크숍 실습 화면{% else %}<a href="https://github.com/microsoft/agent-365-guide/blob/977281b42913fb50cc10de96a2ac7e2703e42b09/img/{{ include.file }}">Microsoft 원본 화면</a>{% endif %}
+  <a class="capture" data-zoom href="{{ image_path }}" aria-label="{{ include.caption | escape }} · 크게 보기">
+    <img src="{{ image_path }}" alt="{{ include.caption | escape }}" loading="lazy">
+    <span aria-hidden="true">확대 ↗</span>
+  </a>
+  <figcaption>{{ include.caption }} ·
+    {% if include.credit == 'workshop' %}워크숍 실습 화면{% elsif include.source %}<a href="{{ include.source | escape }}">Microsoft Learn 원본 문서</a>{% else %}<a href="https://github.com/microsoft/agent-365-guide/blob/977281b42913fb50cc10de96a2ac7e2703e42b09/img/{{ include.file }}">Microsoft 원본 화면</a>{% endif %}
   </figcaption>
 </figure>

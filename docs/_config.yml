@@ -3,3 +3,7 @@ lang: ko
 baseurl: /agent-365
 url: https://jongin-designmeai.github.io
 markdown: kramdown
+collections:
+  steps:
+    output: true
+    permalink: /labs/:name/

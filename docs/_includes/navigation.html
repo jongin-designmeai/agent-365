@@ -1,0 +1,24 @@
+<nav aria-label="차시 및 실습 단계">
+  <a class="home-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>워크숍 안내</a>
+  <ol class="chapters">
+    {% for lab in site.data.chapters %}
+      {% assign chapter = forloop.index %}
+      <li{% if page.chapter == chapter %} class="expanded"{% endif %}>
+        <a class="chapter-link" href="{{ lab.path | relative_url }}"{% if page.url == lab.path %} aria-current="page"{% endif %}>
+          <small>{{ chapter }}차시</small><span>{{ lab.title }}</span>
+        </a>
+        {% if page.chapter == chapter %}
+          {% assign steps = site.steps | where: 'chapter', chapter | sort: 'step' %}
+          <ol class="side-steps">
+          {% for item in steps %}
+            <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>
+              <b>{{ chapter }}-{{ item.step }}</b><span>{{ item.title }}</span>
+            </a></li>
+          {% endfor %}
+          </ol>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+  <a class="source-link" href="{{ '/sources/' | relative_url }}"{% if page.url == '/sources/' %} aria-current="page"{% endif %}>참고 자료</a>
+</nav>

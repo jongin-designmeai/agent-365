@@ -1,16 +1,12 @@
 - title: 게시와 파일럿 배포
   path: /labs/publish/
-  duration: 2시간 30분
   note: 제작부터 승인, 인벤토리와 활동 확인까지
 - title: 신원과 조건부 액세스
   path: /labs/identity/
-  duration: 1시간
   note: Agent ID, 액세스 패키지와 로그인 기록
 - title: 도구와 데이터 보호
   path: /labs/protection/
-  duration: 2시간
   note: SharePoint, MCP, 민감도 레이블과 DLP
 - title: 사고 조사와 복구
   path: /labs/response/
-  duration: 1시간
   note: 모의 신고에서 차단과 복구 검증까지
