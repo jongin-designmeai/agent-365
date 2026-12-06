@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page.description | escape }}">
-  <title>{% if page.chapter %}{{ page.chapter }}차시{% if page.step %} · 실습 {{ page.step }}{% endif %} · {% endif %}{{ page.title | escape }} · {{ site.title }}</title>
+  <title>{% if page.step %}실습 {{ page.step }} · {% endif %}{{ page.title | escape }} · {{ site.title }}</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/agent-365.svg' | relative_url }}">
   <script src="{{ '/assets/theme.js' | relative_url }}"></script>
   <link rel="preload" href="{{ '/assets/fonts/PretendardVariable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -19,7 +19,7 @@
     </div>
   </header>
   <details class="mobile-nav">
-    <summary>차시 및 단계 선택{% if page.step %}<b>{{ page.chapter }}차시 · 실습 {{ page.step }}</b>{% endif %}</summary>
+    <summary>주제 및 실습 선택{% if page.step %}<b>실습 {{ page.step }}</b>{% endif %}</summary>
     {% include navigation.html %}
   </details>
   <div class="wrap shell">
@@ -33,12 +33,11 @@
       {% if page.step %}
         <nav class="crumb" aria-label="현재 위치">
           <a href="{{ '/' | relative_url }}">워크숍</a><span aria-hidden="true">/</span>
-          <a href="{{ chapter.path | relative_url }}">{{ page.chapter }}차시 · {{ chapter.title }}</a>
+          <a href="{{ chapter.path | relative_url }}">{{ chapter.title }}</a>
         </nav>
       {% endif %}
       <header class="intro">
-        {% if page.step %}<div class="step-tag">실습 {{ page.step }}</div>
-        {% elsif page.chapter %}<div class="step-tag">{{ page.chapter }}차시</div>{% endif %}
+        {% if page.step %}<div class="step-tag">실습 {{ page.step }}</div>{% endif %}
         <h1>{{ page.title }}</h1>
         <p>{{ page.description }}</p>
         {% if page.step %}
@@ -52,7 +51,7 @@
       <article>
         {% if scenario %}
           <details class="chapter-scenario"{% unless page.step %} open{% endunless %}>
-            <summary>차시 시나리오 · {{ scenario.title | escape }}</summary>
+            <summary>시나리오 · {{ scenario.title | escape }}</summary>
             <p><strong>{{ scenario.quote | escape }}</strong></p>
             <p>{{ scenario.body | escape }}</p>
             <p>{{ scenario.decision | escape }}</p>

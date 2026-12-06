@@ -58,10 +58,9 @@ main { min-width: 0; }
 .chapters, .side-steps, .lesson-list { padding: 0; margin: 0; list-style: none; }
 .chapters { border-block: 1px solid var(--line); margin: 10px 0; padding: 10px 0; }
 .side-steps a { display: flex; align-items: baseline; gap: 9px; border-radius: 7px; }
-.chapter-link { display: grid; justify-items: start; gap: 2px; border-radius: 7px; line-height: 1.4; margin: 2px 0; padding: 9px 10px; font-weight: 690; font-size: .94rem; }
-.chapter-link small, .number, .step-tag { color: var(--accent); font-variant-numeric: tabular-nums; }
-.chapter-link small, .side-steps b { white-space: nowrap; }
-.chapter-link small { font-size: .75rem; }
+.chapter-link { display: block; border-radius: 7px; line-height: 1.4; margin: 2px 0; padding: 9px 10px; font-weight: 690; font-size: .94rem; }
+.number, .step-tag { color: var(--accent); font-variant-numeric: tabular-nums; }
+.side-steps b { white-space: nowrap; }
 .side-steps b { min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
 .side-steps { margin: 6px 0 12px 12px; border-left: 1px solid var(--line); padding-left: 6px; }
 .side-steps a { padding: 7px 8px; font-size: .86rem; line-height: 1.45; color: var(--muted); }
@@ -119,8 +118,7 @@ dialog::backdrop { background: rgb(9 14 33 / .84); }
 .card, .lesson-list a, .turn a { position: relative; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; color: var(--text); text-decoration: none; }
 .card { display: grid; gap: 4px; padding: 19px 34px 20px 19px; box-shadow: var(--shadow); }
 .card:hover, .lesson-list a:hover, .turn a:hover { background: var(--hint); border-color: var(--accent); }
-.card small, .card i { color: var(--accent); }
-.card small { font-weight: 750; }
+.card i { color: var(--accent); }
 .card i { position: absolute; right: 15px; top: 17px; font-style: normal; }
 .card strong { font-size: 1.2rem; }
 .card > span, .hint { color: var(--muted); font-size: .9rem; }

@@ -1,5 +1,5 @@
 {% assign steps = site.steps | where: 'chapter', page.chapter | sort: 'step' %}
-<h2>이 차시의 실습</h2>
+<h2>실습 목록</h2>
 <ol class="lesson-list">
   {% for item in steps %}
     <li><a href="{{ item.url | relative_url }}">

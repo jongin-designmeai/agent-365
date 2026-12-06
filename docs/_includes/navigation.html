@@ -1,11 +1,11 @@
-<nav aria-label="차시 및 실습 단계">
+<nav aria-label="워크숍 주제와 실습">
   <a class="home-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>실습 시작</a>
   <ol class="chapters">
     {% for lab in site.data.chapters %}
       {% assign chapter = forloop.index %}
       <li{% if page.chapter == chapter %} class="expanded"{% endif %}>
         <a class="chapter-link" href="{{ lab.path | relative_url }}"{% if page.url == lab.path %} aria-current="page"{% endif %}>
-          <small>{{ chapter }}차시</small><span>{{ lab.title }}</span>
+          {{ lab.title }}
         </a>
         {% if page.chapter == chapter %}
           {% assign steps = site.steps | where: 'chapter', chapter | sort: 'step' %}

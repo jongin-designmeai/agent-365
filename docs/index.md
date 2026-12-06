@@ -7,12 +7,11 @@ description: 재무팀의 에이전트를 만들고, 누가 어떤 데이터에 
 
 <a class="start-link" href="{{ '/labs/publish/1-1/' | relative_url }}">실습 1 · 재무 에이전트 만들기 <span aria-hidden="true">→</span></a>
 
-## 차시 선택
+## 주제 선택
 
 <div class="cards">
 {% for lab in site.data.chapters %}
   <a class="card" href="{{ lab.path | relative_url }}">
-    <small>{{ forloop.index }}차시</small>
     <strong>{{ lab.title }}</strong>
     <span>{{ lab.note }}</span>
     <i aria-hidden="true">↗</i>
@@ -31,4 +30,4 @@ description: 재무팀의 에이전트를 만들고, 누가 어떤 데이터에 
 | 관리자 | Microsoft 365 관리 센터에서 승인을 처리합니다. Entra와 Purview에서는 단계 상단에 표시된 역할 계정을 사용합니다. |
 | 일반 사용자 | 파일럿 그룹 안팎에서 에이전트를 찾고, 재무팀 안팎에서 같은 파일을 엽니다. |
 
-계정마다 브라우저 프로필을 나누고 전환할 때 우측 상단의 로그인 주소를 확인하세요. 1~3차시는 직접 만든 **Finance Insights-팀번호** 하나를 이어 사용합니다. 4차시로 넘어갈 때만 배정된 **Zava Supplier Lab-팀번호**로 바꾸세요.
+계정마다 브라우저 프로필을 나누고 전환할 때 우측 상단의 로그인 주소를 확인하세요. 게시부터 데이터 보호까지는 직접 만든 **Finance Insights-팀번호** 하나를 이어 사용합니다. 사고 조사와 복구를 시작할 때 배정된 **Zava Supplier Lab-팀번호**로 바꾸세요.
