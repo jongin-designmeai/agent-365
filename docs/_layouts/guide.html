@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page.description | escape }}">
   <title>{% if page.step %}{{ page.chapter }}-{{ page.step }} · {% endif %}{{ page.title | escape }} · {{ site.title }}</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/agent-365.svg' | relative_url }}">
   <script src="{{ '/assets/theme.js' | relative_url }}"></script>
   <link rel="preload" href="{{ '/assets/fonts/PretendardVariable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}">
@@ -49,7 +50,7 @@
       {% if page.step %}{% include step-turn.html %}{% endif %}
     </main>
   </div>
-  <footer class="foot"><div class="wrap">Microsoft Agent 365 보안·거버넌스 워크숍</div></footer>
+  <footer class="foot"><div class="wrap">Microsoft Agent 365 보안·거버넌스 워크숍 <a href="{{ '/notices/' | relative_url }}">저작권 안내</a></div></footer>
   {% if page.step %}
     <dialog id="viewer" aria-labelledby="viewer-title">
       <div class="viewer-head"><strong id="viewer-title"></strong><button type="button" autofocus>닫기</button></div>
