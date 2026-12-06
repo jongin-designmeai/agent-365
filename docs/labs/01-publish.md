@@ -1,9 +1,9 @@
 ---
 layout: guide
-title: 게시와 파일럿 배포
+title: Agent 365 살펴보기
 permalink: /labs/publish/
 chapter: 1
-description: 재무팀의 첫 에이전트를 조직에 공개합니다. 제작자 화면에서 제출한 요청이 관리자와 일반 사용자에게 어떻게 보이는지 따라가세요.
+description: 재무 에이전트를 만들고 파일럿 그룹에 배포한 뒤, Agent 365에서 소유자와 연결 관계, 실제 사용 현황을 확인하세요.
 ---
 
 ## 시작하기 전에

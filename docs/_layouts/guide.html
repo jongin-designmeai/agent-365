@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page.description | escape }}">
-  <title>{% if page.step %}{{ page.chapter }}-{{ page.step }} · {% endif %}{{ page.title | escape }} · {{ site.title }}</title>
+  <title>{% if page.chapter %}{{ page.chapter }}차시{% if page.step %} · 실습 {{ page.step }}{% endif %} · {% endif %}{{ page.title | escape }} · {{ site.title }}</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/agent-365.svg' | relative_url }}">
   <script src="{{ '/assets/theme.js' | relative_url }}"></script>
   <link rel="preload" href="{{ '/assets/fonts/PretendardVariable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -19,23 +19,23 @@
     </div>
   </header>
   <details class="mobile-nav">
-    <summary>차시 및 단계 선택{% if page.step %}<b>{{ page.chapter }}-{{ page.step }}</b>{% endif %}</summary>
+    <summary>차시 및 단계 선택{% if page.step %}<b>{{ page.chapter }}차시 · 실습 {{ page.step }}</b>{% endif %}</summary>
     {% include navigation.html %}
   </details>
   <div class="wrap shell">
     <aside class="rail">{% include navigation.html %}</aside>
     <main id="main"{% if page.url == '/' %} class="landing"{% endif %}>
-      {% if page.chapter %}
+      {% if page.step %}
         {% assign index = page.chapter | minus: 1 %}
         {% assign chapter = site.data.chapters[index] %}
         <nav class="crumb" aria-label="현재 위치">
           <a href="{{ '/' | relative_url }}">워크숍</a><span aria-hidden="true">/</span>
-          {% if page.step %}<a href="{{ chapter.path | relative_url }}">{{ page.chapter }}차시 · {{ chapter.title }}</a>
-          {% else %}<span>{{ page.chapter }}차시</span>{% endif %}
+          <a class="crumb-chapter" href="{{ chapter.path | relative_url }}"><small>{{ page.chapter }}차시</small><span>{{ chapter.title }}</span></a>
         </nav>
       {% endif %}
       <header class="intro">
-        {% if page.step %}<div class="step-tag">실습 {{ page.chapter }}-{{ page.step }}</div>{% endif %}
+        {% if page.step %}<div class="step-tag">실습 {{ page.step }}</div>
+        {% elsif page.chapter %}<div class="step-tag">{{ page.chapter }}차시</div>{% endif %}
         <h1>{{ page.title }}</h1>
         <p>{{ page.description }}</p>
         {% if page.step %}

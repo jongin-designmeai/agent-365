@@ -57,17 +57,21 @@ main { min-width: 0; }
 .home-link, .source-link { display: block; padding: 8px 12px; font-weight: 670; font-size: .92rem; border-radius: 8px; }
 .chapters, .side-steps, .lesson-list { padding: 0; margin: 0; list-style: none; }
 .chapters { border-block: 1px solid var(--line); margin: 10px 0; padding: 10px 0; }
-.chapter-link, .side-steps a { display: flex; align-items: baseline; gap: 9px; border-radius: 7px; }
-.chapter-link { margin: 2px 0; padding: 9px 10px; font-weight: 690; font-size: .94rem; }
+.side-steps a { display: flex; align-items: baseline; gap: 9px; border-radius: 7px; }
+.chapter-link { display: grid; justify-items: start; gap: 2px; border-radius: 7px; line-height: 1.4; margin: 2px 0; padding: 9px 10px; font-weight: 690; font-size: .94rem; }
 .chapter-link small, .number, .step-tag { color: var(--accent); font-variant-numeric: tabular-nums; }
 .chapter-link small, .side-steps b { white-space: nowrap; }
 .chapter-link small { font-size: .75rem; }
+.side-steps b { min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
 .side-steps { margin: 6px 0 12px 12px; border-left: 1px solid var(--line); padding-left: 6px; }
 .side-steps a { padding: 7px 8px; font-size: .86rem; line-height: 1.45; color: var(--muted); }
 .rail a:hover, .mobile-nav nav a:hover, .expanded > .chapter-link { background: var(--panel); }
 .rail a[aria-current], .mobile-nav nav a[aria-current] { color: var(--active-ink); background: var(--active); font-weight: 720; }
-.crumb { display: flex; align-items: baseline; flex-wrap: wrap; gap: 9px; color: var(--muted); font-size: .84rem; margin-bottom: 16px; }
+.crumb { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; color: var(--muted); font-size: .84rem; margin-bottom: 16px; }
 .crumb a { color: inherit; }
+.crumb-chapter { display: inline-grid; min-width: 0; line-height: 1.4; gap: 2px; text-decoration: none; }
+.crumb-chapter small { color: var(--accent); font-weight: 650; }
+.crumb-chapter span { text-decoration: underline; }
 .intro { border-bottom: 1px solid var(--line); padding-bottom: 23px; margin-bottom: 21px; }
 .landing .intro { border: 1px solid var(--line); padding: clamp(22px, 4.5vw, 52px); margin-bottom: 14px; border-radius: 20px; background: linear-gradient(116deg, var(--surface), var(--hero)); }
 h1, h2, h3 { line-height: 1.3; letter-spacing: -.045em; }

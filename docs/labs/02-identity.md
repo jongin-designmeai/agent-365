@@ -1,14 +1,14 @@
 ---
 layout: guide
-title: 신원과 조건부 액세스
+title: Microsoft Entra ID로 에이전트 신원과 권한 관리
 permalink: /labs/identity/
 chapter: 2
-description: 재무 에이전트에 필요한 그룹 역할을 부여하고, 같은 파일 조회가 조건부 액세스 정책에서 어떻게 평가되는지 확인하세요.
+description: Microsoft Entra ID에서 재무 에이전트의 신원과 담당자를 찾고 접근 권한을 부여하세요. Teams에서 파일을 조회한 뒤 로그인 기록에서 조건부 액세스 정책의 평가 결과를 확인하세요.
 ---
 
 ## 시작하기 전에
 
-[실습 1-9에서 확인한 팀 에이전트 이름과 ID]({{ '/labs/publish/1-9/' | relative_url }}), 팀 카탈로그·보안 그룹 이름, 조회 호출의 대상 리소스를 준비하세요.
+[1차시 실습 9에서 확인한 팀 에이전트 이름과 ID]({{ '/labs/publish/1-9/' | relative_url }}), 팀 카탈로그·보안 그룹 이름, 조회 호출의 대상 리소스를 준비하세요.
 
 {% include step-list.html %}
 

@@ -5,7 +5,7 @@ permalink: /
 description: 재무팀의 에이전트를 만들고, 누가 어떤 데이터에 접근할 수 있는지 확인하세요. 마지막에는 공급업체 에이전트의 가격표 노출 신고를 직접 조사합니다.
 ---
 
-<a class="start-link" href="{{ '/labs/publish/1-1/' | relative_url }}">1-1　재무 에이전트 만들기 <span aria-hidden="true">→</span></a>
+<a class="start-link" href="{{ '/labs/publish/1-1/' | relative_url }}">실습 1 · 재무 에이전트 만들기 <span aria-hidden="true">→</span></a>
 
 ## 차시 선택
 

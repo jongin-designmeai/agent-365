@@ -1,9 +1,9 @@
-- title: 게시와 파일럿 배포
+- title: Agent 365 살펴보기
   path: /labs/publish/
-  note: 제작부터 승인, 인벤토리와 활동 확인까지
-- title: 신원과 조건부 액세스
+  note: 에이전트 제작·게시, 파일럿 배포, 인벤토리와 사용 현황
+- title: Microsoft Entra ID로 에이전트 신원과 권한 관리
   path: /labs/identity/
-  note: Agent ID, 액세스 패키지와 로그인 기록
+  note: Agent ID 확인, 액세스 패키지 할당, 조건부 액세스 평가
 - title: 도구와 데이터 보호
   path: /labs/protection/
   note: SharePoint, MCP, 민감도 레이블과 DLP
