@@ -81,7 +81,7 @@
       <div class="viewer-image"></div>
       <a class="original" href="#">원본 크기로 열기 ↗</a>
     </dialog>
-    <script src="{{ '/assets/viewer.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/viewer.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>
   {% endif %}
 </body>
 </html>
