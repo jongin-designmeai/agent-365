@@ -47,14 +47,19 @@
           </dl>
         {% endif %}
       </header>
-      {% if page.step %}<details id="step-index" class="step-index" hidden><summary>이 실습의 순서</summary><ol></ol></details>{% endif %}
       <article>
         {% if scenario %}
-          <details class="chapter-scenario"{% unless page.step %} open{% endunless %}>
+          <details class="chapter-scenario" open>
             <summary>시나리오 · {{ scenario.title | escape }}</summary>
             <p><strong>{{ scenario.quote | escape }}</strong></p>
             <p>{{ scenario.body | escape }}</p>
             <p>{{ scenario.decision | escape }}</p>
+          </details>
+        {% endif %}
+        {% if page.step %}
+          <details id="step-index" class="step-index" open hidden>
+            <summary>이 실습의 순서</summary>
+            <ol></ol>
           </details>
         {% endif %}
         {{ content }}
