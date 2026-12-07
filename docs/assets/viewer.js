@@ -1,3 +1,24 @@
+const copyButton = document.querySelector(".copy-instructions");
+if (copyButton) {
+  const code = copyButton.closest(".agent-instructions").querySelector("pre code");
+  if (code) {
+    copyButton.hidden = false;
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent.trimEnd());
+        copyButton.textContent = "지침을 복사했습니다";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyButton.textContent = "선택된 지침을 복사하세요";
+      }
+    });
+  }
+}
+
 const viewer = document.querySelector("#viewer");
 
 if (viewer && typeof viewer.showModal === "function") {
