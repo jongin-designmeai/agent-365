@@ -21,18 +21,5 @@
       apply(select.value);
       try { localStorage.setItem(key, select.value); } catch {}
     });
-
-    const index = document.getElementById("step-index");
-    if (!index) return;
-    const list = index.querySelector("ol");
-    for (const heading of document.querySelectorAll("article h2[id]")) {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = "#" + encodeURIComponent(heading.id);
-      link.textContent = heading.textContent;
-      item.append(link);
-      list.append(item);
-    }
-    if (list.childElementCount > 1) index.hidden = false;
   });
 })();

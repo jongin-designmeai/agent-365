@@ -6,7 +6,7 @@
   <meta name="description" content="{{ page.description | escape }}">
   <title>{% if page.step %}실습 {{ page.step }} · {% endif %}{{ page.title | escape }} · {{ site.title }}</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/agent-365.svg' | relative_url }}">
-  <script src="{{ '/assets/theme.js' | relative_url }}"></script>
+  <script src="{{ '/assets/theme.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
   <link rel="preload" href="{{ '/assets/fonts/PretendardVariable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}">
 </head>
@@ -57,9 +57,16 @@
           </details>
         {% endif %}
         {% if page.step %}
-          <details id="step-index" class="step-index" open hidden>
+          {% assign sections = content | split: '<h2 id="' %}
+          <details id="step-index" class="step-index" open>
             <summary>이 실습의 순서</summary>
-            <ol></ol>
+            <ol>
+              {% for section in sections offset:1 %}
+                {% assign anchor = section | split: '">' | first %}
+                {% assign label = section | split: '</h2>' | first | prepend: '<h2 id="' | strip_html | strip %}
+                <li><a href="#{{ anchor | escape }}">{{ label | escape_once }}</a></li>
+              {% endfor %}
+            </ol>
           </details>
         {% endif %}
         {{ content }}
