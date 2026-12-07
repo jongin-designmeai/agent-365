@@ -88,7 +88,8 @@ code { background: var(--code); color: var(--text); font: 500 .90em/1.55 ui-mono
 .agent-instructions { margin: 1em 0; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
 .agent-instructions pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .65em 0 0; }
 .agent-instructions pre code { padding: 0; background: transparent; }
-.copy-instructions { font: inherit; font-size: .85rem; font-weight: 650; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .25em .7em; cursor: pointer; }
+.portal-address { overflow-wrap: anywhere; }
+.copy-button { font: inherit; font-size: .85rem; font-weight: 650; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .25em .7em; cursor: pointer; }
 article blockquote, article details, .step-index { margin: 18px 0; padding: 11px 17px; background: var(--hint); border: 1px solid var(--line); border-radius: 9px; }
 article blockquote { border-inline-start: 4px solid var(--accent); }
 blockquote p { margin: .3em 0; }

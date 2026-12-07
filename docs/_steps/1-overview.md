@@ -12,7 +12,7 @@ permalink: /labs/publish/overview/
 ## <span class="step-kicker">Step 1</span> Microsoft 365 관리 센터에서 개요 열기
 {: #step-1}
 
-1. 에이전트 관리자 역할의 실습 계정으로 [Microsoft 365 관리 센터](https://admin.microsoft.com/)에 로그인하세요. 오른쪽 위 계정 메뉴에서 안내받은 실습 테넌트가 맞는지 확인하세요.
+1. 에이전트 관리자 역할의 실습 계정으로 Microsoft 365 관리 센터({% include admin-center-url.html %})에 로그인하세요. 오른쪽 위 계정 메뉴에서 안내받은 실습 테넌트가 맞는지 확인하세요.
 2. 왼쪽 메뉴에서 **Agents(에이전트) → Overview(개요)**를 여세요. **Agents**가 안 보이면 **Show all(모두 표시)**을 펼치세요.
 3. 관리 메뉴에 접근할 수 없으면 강사의 화면이나 [Microsoft의 개요 안내](https://adoption.microsoft.com/files/agents/MicrosoftAgent365GetStartedGuideMAC.pdf#page=4)를 보면서 단계별 항목의 위치를 확인하세요.
 
