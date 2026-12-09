@@ -115,6 +115,15 @@ article blockquote { border-inline-start: 4px solid var(--accent); }
 blockquote p { margin: .3em 0; }
 summary { cursor: pointer; font-weight: 670; }
 .references, .step-index { font-size: .92rem; }
+.practice { margin: 1.5em 0; padding: 1em; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.practice h3 { margin-top: 0; }
+.practice fieldset { margin: 0; padding: 0; border: 0; }
+.practice legend { font-weight: 700; }
+.practice label { display: block; padding: .45em 0; cursor: pointer; }
+.practice input { accent-color: var(--accent); }
+.practice button { padding: .4em .8em; font: inherit; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: var(--panel); cursor: pointer; }
+.practice button[type="submit"] { background: var(--accent); color: var(--bg); }
+.practice-result:not(:empty) { padding: .65em; background: var(--hint); }
 .references { margin-top: 30px; background: var(--panel); }
 .step-index ol { margin-bottom: .45em; }
 table { display: block; max-width: 100%; overflow: auto; width: fit-content; border-collapse: collapse; margin-block: 1em; }
