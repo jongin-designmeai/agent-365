@@ -87,7 +87,7 @@ permalink: /labs/publish/overview/
 
 ### 로컬 에이전트
 
-업무용 PC 등 장치에서 발견된 지원 대상 AI 에이전트를 살펴보는 곳입니다. 항목이 표시되면 이름을 열어 어떤 에이전트가 발견됐는지, 장치 정보가 표시되는지 확인하세요. 목록이 비어 있거나 탭이 표시되지 않으면 아래 Microsoft Learn의 탐지 화면을 참고하세요. 로컬 탐지에는 Microsoft Defender for Endpoint에 등록된 장치와 지원되는 에이전트가 필요합니다. 자세한 화면은 [업무용 PC의 로컬 에이전트 선택 데모]({{ '/labs/protection/3-2/' | relative_url }}#local-agent-demo)에서 이어서 살펴봅니다.
+업무용 PC 등 장치에서 발견된 지원 대상 AI 에이전트를 살펴보는 곳입니다. 항목이 표시되면 이름을 열어 어떤 에이전트가 발견됐는지, 장치 정보가 표시되는지 확인하세요. 목록이 비어 있거나 탭이 표시되지 않으면 아래 Microsoft Learn의 탐지 화면을 참고하세요. 로컬 탐지에는 Microsoft Defender for Endpoint에 등록된 장치와 지원되는 에이전트가 필요합니다. [Microsoft Learn · 로컬 AI 에이전트 탐지](https://learn.microsoft.com/ko-kr/defender-endpoint/discover-local-ai-agents)
 
 ## <span class="step-kicker">Step 6</span> Agent Map에서 에이전트 찾기
 {: #step-6}
