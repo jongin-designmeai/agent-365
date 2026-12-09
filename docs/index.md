@@ -8,18 +8,9 @@ description: 재무팀의 에이전트를 만들고, 누가 어떤 데이터에 
 ## 실습 계정 확인
 {: #before-you-start}
 
-실습 계정은 student 뒤에 수강생 번호가 붙는 형식입니다. 예를 들어 계정이 `student31@ikss.kr`이면 아래에 **31**을 입력하세요. 비밀번호는 교육 안내에 따라 입력하세요.
+실습 계정은 student 뒤에 수강생 번호가 붙는 형식입니다. 예를 들어 계정이 `student31@ikss.kr`이면 상단 메뉴에 **31**을 입력하고 **적용**을 누르세요. 비밀번호는 교육 안내에 따라 입력하세요.
 
 계정의 번호는 재무 에이전트 이름에도 사용합니다. 번호를 적용하면 이 브라우저 프로필에서 실습 계정과 에이전트 이름이 가이드 전체에 표시됩니다.
-
-<form class="student-number-form" id="student-number-form" hidden>
-  <label for="student-number">수강생 번호</label>
-  <div class="student-number-controls">
-    <input id="student-number" name="student-number" type="text" inputmode="numeric" pattern="[0-9]+" required autocomplete="off" placeholder="예: 31">
-    <button class="start-link" type="submit">적용</button>
-  </div>
-  <p role="status" id="student-number-status"></p>
-</form>
 
 실습 계정 **student번호@ikss.kr** · 에이전트 이름 **Finance Insights-수강생번호**
 
