@@ -10,11 +10,11 @@ description: 재무팀의 에이전트를 만들고, 누가 어떤 데이터에 
 
 실습 계정은 student 뒤에 수강생 번호가 붙는 형식입니다. 예를 들어 발급받은 계정이 **`student61@ikss.kr`**이면 아래 입력칸에 **61**을 입력하고 **적용**을 누르세요. 비밀번호는 교육 안내에 따라 입력하세요.
 
-계정의 번호는 재무 에이전트 이름에도 사용합니다. 번호를 적용하면 이 브라우저 프로필에서 실습 계정과 에이전트 이름이 가이드 전체에 표시됩니다.
+계정 정보는 재무 에이전트처럼 수강생별로 이름이 겹치지 않아야 하는 곳에 사용합니다. 번호를 적용하면 이 브라우저 프로필에서 실습 계정과 에이전트 이름이 가이드 전체에 표시됩니다.
 
 {% include student-number-form.html input_id="student-number-inline" %}
 
-실습 계정 **student번호@ikss.kr** · 에이전트 이름 **Finance Insights-수강생번호**
+실습 계정 **student번호@ikss.kr** · 재무 에이전트 **Finance Insights-수강생번호** · 사고 대응 에이전트 **Zava Supplier Lab-수강생번호**
 
 <a class="start-link" href="{{ '/labs/publish/overview/' | relative_url }}">실습 1 · Agent 365 개요 살펴보기 <span aria-hidden="true">→</span></a>
 
@@ -40,4 +40,4 @@ description: 재무팀의 에이전트를 만들고, 누가 어떤 데이터에 
 | 에이전트 관리자 | Microsoft 365 관리 센터에서 게시 요청을 검토하고 설치할 그룹을 지정합니다. 실습에서는 **AI 관리자(AI Administrator)** 역할의 계정을 사용합니다. |
 | 일반 사용자 | 파일럿 그룹 안팎에서 에이전트를 찾고, 재무팀 안팎에서 같은 파일을 엽니다. |
 
-Entra와 Purview 실습에는 각 단계에 표시된 관리자 계정을 사용하세요. 계정마다 브라우저 프로필을 나누고 전환할 때 우측 상단의 로그인 주소를 확인하세요. 게시부터 데이터 보호까지는 직접 만든 **Finance Insights-수강생번호** 하나를 이어 사용합니다. 사고 조사와 복구를 시작할 때 배정된 **Zava Supplier Lab-팀번호**로 바꾸세요.
+Entra와 Purview 실습에는 각 단계에 표시된 관리자 계정을 사용하세요. 계정마다 브라우저 프로필을 나누고 전환할 때 우측 상단의 로그인 주소를 확인하세요. 게시부터 데이터 보호까지는 직접 만든 **Finance Insights-수강생번호** 하나를 이어 사용합니다. 사고 조사와 복구에서는 강사가 수강생 번호에 맞춰 준비한 **Zava Supplier Lab-수강생번호**를 사용하세요.
