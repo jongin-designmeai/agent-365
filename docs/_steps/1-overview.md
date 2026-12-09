@@ -102,8 +102,23 @@ permalink: /labs/publish/overview/
 2. **Copilot Studio** 묶음을 눌러 개별 에이전트를 찾으세요. 이름을 알고 있다면 왼쪽 검색창을 사용하고, **상태**, **게시자 유형**, **플랫폼**, **채널** 등의 필터로 범위를 좁히세요. 지도가 작게 보이면 상단의 **+ / −**로 확대하거나 축소하세요.
 3. 지도에서 에이전트 하나를 선택해 상세 정보를 살펴보세요. 연결이 표시되면 어떤 항목과 연결되어 있는지 확인하세요. 실습 환경에서 맵을 열 수 없으면 위 화면에서 묶음과 필터의 위치를 확인하세요.
 
-## <span class="step-kicker">Step 7</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
+## <span class="step-kicker">Step 7</span> 섀도 AI에서 미관리 AI 도구 확인하기
 {: #step-7}
+
+**섀도 AI**는 조직의 승인이나 관리 범위 밖에서 업무에 쓰이는 AI 앱과 에이전트를 말합니다. 예를 들어 직원이 회사에서 검토하지 않은 데스크톱 AI 앱에 내부 문서를 입력하면, 관리자가 사용 경로나 데이터 노출 여부를 파악하기 어려울 수 있습니다.
+
+왼쪽 메뉴에서 **에이전트 → 섀도 AI**를 선택하세요. 이 화면에서는 조직의 장치에서 지원 대상 AI 앱이나 에이전트가 발견됐는지 확인합니다.
+
+{% include figure.html file="workshop-agent-shadow-ai.png" caption="섀도 AI 화면의 검색창, 감지 상태별 건수, 게시자와 인스턴스 열" credit="workshop" %}
+
+1. **섀도 AI 검색**에 예시로 **OpenClaw**를 입력하고, 해당 행의 **상태**, **게시자**, **인스턴스**를 확인하세요.
+2. 상단의 **감지됨**과 **감지되지 않음**을 비교하세요. 캡처의 **감지됨 0**은 현재 이 화면에 기록된 탐지가 없다는 뜻입니다. **감지되지 않음 20**은 감지 대상 목록에서 탐지 기록이 없는 유형이 20개라는 뜻입니다.
+3. 감지된 항목이 있으면 상세를 열어 **검색된 디바이스**를 확인하세요. 메뉴나 결과가 보이지 않으면 위 캡처에서 각 항목의 위치를 확인하세요.
+
+섀도 AI는 미리 보기 기능입니다. 실제 탐지 결과는 Frontier 참여 여부와 Microsoft Defender for Endpoint가 설정된 장치 등 실습 환경에 따라 달라집니다.
+
+## <span class="step-kicker">Step 8</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
+{: #step-8}
 
 - **신원과 접근 권한**은 Microsoft Entra에서, **문서와 민감정보 보호**는 Microsoft Purview에서, **위험 경고와 인시던트 조사**는 Microsoft Defender에서 이어서 다룹니다.
 - [실습 2 · 재무 에이전트 만들기]({{ '/labs/publish/1-1/' | relative_url }})부터 사원 역할로 전환해 Copilot Studio에서 내 재무 에이전트를 만드세요.
@@ -117,5 +132,6 @@ permalink: /labs/publish/overview/
 - [Microsoft 365 관리 센터에서 Agent Map 사용](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map)
 - [에이전트 게시 요청 관리](https://learn.microsoft.com/ko-kr/microsoft-365/admin/manage/agent-requests)
 - [Defender for Endpoint의 로컬 AI 에이전트 탐지](https://learn.microsoft.com/ko-kr/defender-endpoint/discover-local-ai-agents)
+- [Microsoft 365 관리 센터의 섀도 AI](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-shadow-ai)
 
 </details>
