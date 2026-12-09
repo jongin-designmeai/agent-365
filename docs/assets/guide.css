@@ -74,7 +74,7 @@ article .student-number-controls button { color: var(--bg); background: var(--ac
 .chapters, .side-steps, .lesson-list { padding: 0; margin: 0; list-style: none; }
 .chapters { border-block: 1px solid var(--line); margin: 10px 0; padding: 10px 0; }
 .chapters > li { position: relative; }
-.chapter-toggle { position: absolute; inset-block-start: 5px; inset-inline-end: 6px; display: grid; place-items: center; width: 30px; height: 30px; list-style: none; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: var(--hint); box-shadow: 0 2px 5px rgb(15 20 42 / .16); cursor: pointer; }
+.chapter-toggle { position: absolute; inset-block-start: 7px; inset-inline-end: 8px; display: grid; place-items: center; width: 26px; height: 26px; list-style: none; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: var(--hint); box-shadow: 0 2px 5px rgb(15 20 42 / .16); cursor: pointer; }
 .chapter-toggle::-webkit-details-marker { display: none; }
 .chapter-toggle:hover, .chapter-disclosure[open] > .chapter-toggle { background: var(--active); }
 .chapter-toggle::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
