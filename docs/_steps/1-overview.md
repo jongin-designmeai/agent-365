@@ -74,12 +74,25 @@ permalink: /labs/publish/overview/
 
 {% include figure.html file="slide-28.png" caption="에이전트 상세에서 소유자와 Entra Agent ID를 확인하는 위치" %}
 
-**요청** 탭에는 검토할 게시 요청이 표시됩니다. 탭을 열어 요청 이름과 상태를 찾고, 앞서 본 **레지스트리**의 에이전트 목록과 비교하세요. **로컬 에이전트** 탭이 보이면 위치를 확인하세요.
-
-{% include figure.html file="slide-19.png" caption="요청 탭에서 게시 요청 유형과 상태를 확인하는 위치" %}
-
-## <span class="step-kicker">Step 5</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
+## <span class="step-kicker">Step 5</span> 요청과 로컬 에이전트 살펴보기
 {: #step-5}
+
+**에이전트 → 모든 에이전트** 화면에서 **요청**과 **로컬 에이전트** 탭을 차례로 여세요. 아래 캡처의 빨간 테두리에 두 탭이 표시되어 있습니다.
+
+{% include figure.html file="workshop-agent-registry-requests-local.png" caption="모든 에이전트 화면의 요청 탭과 로컬 에이전트 탭" credit="workshop" %}
+
+### 요청
+
+조직에 게시해 달라고 제출한 에이전트를 관리자가 검토하는 곳입니다. 목록의 **이름**, **상태**, **요청 유형**, **소유자**, **플랫폼**을 확인하세요. 요청이 있으면 하나를 열어 상세를 살펴보세요. 화면에 **보류 중인 에이전트 요청 없음**이 표시되면 아래 예시에서 이름과 상태가 표시되는 위치를 확인하세요. 실제 게시 승인과 파일럿 대상 지정은 [요청 심사와 파일럿 승인 실습]({{ '/labs/publish/1-6/' | relative_url }})에서 진행합니다.
+
+{% include figure.html file="slide-19.png" caption="게시 요청이 있을 때 요청 유형과 상태가 표시되는 위치" %}
+
+### 로컬 에이전트
+
+업무용 PC 등 장치에서 발견된 지원 대상 AI 에이전트를 살펴보는 곳입니다. 항목이 표시되면 이름을 열어 어떤 에이전트가 발견됐는지, 장치 정보가 표시되는지 확인하세요. 목록이 비어 있거나 탭이 표시되지 않으면 아래 Microsoft Learn의 탐지 화면을 참고하세요. 로컬 탐지에는 Microsoft Defender for Endpoint에 등록된 장치와 지원되는 에이전트가 필요합니다. 자세한 화면은 [업무용 PC의 로컬 에이전트 선택 데모]({{ '/labs/protection/3-2/' | relative_url }}#local-agent-demo)에서 이어서 살펴봅니다.
+
+## <span class="step-kicker">Step 6</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
+{: #step-6}
 
 - **Agent Map**을 열 수 있다면 에이전트가 플랫폼별로 어떻게 배치되는지 확인하세요. 아래 캡처로도 살펴볼 수 있습니다.
 - **신원과 접근 권한**은 Microsoft Entra에서, **문서와 민감정보 보호**는 Microsoft Purview에서, **위험 경고와 인시던트 조사**는 Microsoft Defender에서 이어서 다룹니다.
@@ -93,5 +106,7 @@ permalink: /labs/publish/overview/
 - [Microsoft Agent 365 개요](https://learn.microsoft.com/ko-kr/microsoft-agent-365/overview)
 - [Microsoft 365 관리 센터의 에이전트 개요](https://learn.microsoft.com/ko-kr/microsoft-agent-365/admin/agent-365-overview)
 - [Microsoft 365 관리 센터의 에이전트 레지스트리](https://learn.microsoft.com/ko-kr/microsoft-agent-365/admin/agent-registry-overview)
+- [에이전트 게시 요청 관리](https://learn.microsoft.com/ko-kr/microsoft-365/admin/manage/agent-requests)
+- [Defender for Endpoint의 로컬 AI 에이전트 탐지](https://learn.microsoft.com/ko-kr/defender-endpoint/discover-local-ai-agents)
 
 </details>
