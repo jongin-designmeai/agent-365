@@ -18,14 +18,15 @@ description: 재무팀의 에이전트를 만들고, 누가 어떤 데이터에 
 
 <a class="start-link" href="{{ '/labs/publish/overview/' | relative_url }}">실습 1 · Agent 365 개요 살펴보기 <span aria-hidden="true">→</span></a>
 
-## 주제 선택
+## 실습 순서
+{: #lab-sequence}
 
-<div class="cards">
+<ol class="lesson-list lab-sequence">
 {% for lab in site.data.chapters %}
-  <a class="card" href="{{ lab.path | relative_url }}">
-    <strong>{{ lab.title }}</strong>
-    <span>{{ lab.note }}</span>
-    <i aria-hidden="true">↗</i>
-  </a>
+  <li><a href="{{ lab.path | relative_url }}">
+    <b class="number">{{ forloop.index }}</b>
+    <span><strong>{{ lab.title }}</strong><span class="hint">{{ lab.note }}</span></span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a></li>
 {% endfor %}
-</div>
+</ol>
