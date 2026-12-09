@@ -16,8 +16,6 @@ description: 재무팀의 에이전트를 만들고, 누가 어떤 데이터에 
 
 실습 계정 **student번호@ikss.kr** · 재무 에이전트 **Finance Insights-수강생번호** · 사고 대응 에이전트 **Zava Supplier Lab-수강생번호**
 
-<a class="start-link" href="{{ '/labs/publish/overview/' | relative_url }}">실습 1 · Agent 365 개요 살펴보기 <span aria-hidden="true">→</span></a>
-
 ## 실습 순서
 {: #lab-sequence}
 
