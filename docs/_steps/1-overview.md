@@ -158,11 +158,7 @@ permalink: /labs/publish/overview/
 
 **사용자 액세스**와 **에이전트 및 플러그인 액세스**를 차례로 열어, 어떤 설정에서 **사용할 사람**을 보고 어떤 설정에서 **허용할 게시자 범주**를 보는지 확인하세요. 이어 **에이전트 관리 규칙**에서 소유자 재할당 규칙의 위치를 찾아보세요. 이 단계에서는 현재 설정을 조회합니다.
 
-## <span class="step-kicker">Step 10</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
-{: #step-10}
-
-- **신원과 접근 권한**은 Microsoft Entra에서, **문서와 민감정보 보호**는 Microsoft Purview에서, **위험 경고와 인시던트 조사**는 Microsoft Defender에서 이어서 다룹니다.
-- [실습 2 · 재무 에이전트 만들기]({{ '/labs/publish/1-1/' | relative_url }})부터 사원 역할로 전환해 Copilot Studio에서 내 재무 에이전트를 만드세요.
+아래 **다음 실습**을 눌러 **재무 에이전트 만들기**로 이동하세요.
 
 <details class="references" markdown="1">
 <summary>Microsoft Learn</summary>
