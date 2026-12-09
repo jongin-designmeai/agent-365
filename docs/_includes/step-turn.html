@@ -15,7 +15,7 @@
         <a href="{{ previous.url | relative_url }}"><small>이전 실습{% if previous.chapter != page.chapter %}{% assign topic_index = previous.chapter | minus: 1 %} · {{ site.data.chapters[topic_index].title }}{% endif %}</small>{{ previous.step }}. {{ previous.title }}</a>
       {% endif %}
       {% if forloop.last %}
-        <a href="{{ '/sources/' | relative_url }}"><small>워크숍 마무리</small>참고 자료 →</a>
+        <a href="{{ '/survey/' | relative_url }}"><small>워크숍 마무리</small>설문조사 →</a>
       {% else %}
         {% assign following = steps[next] %}
         <a href="{{ following.url | relative_url }}"><small>다음 실습{% if following.chapter != page.chapter %}{% assign topic_index = following.chapter | minus: 1 %} · {{ site.data.chapters[topic_index].title }}{% endif %}</small>{{ following.step }}. {{ following.title }} →</a>
