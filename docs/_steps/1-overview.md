@@ -135,8 +135,31 @@ permalink: /labs/publish/overview/
 2. **요청(미리 보기)** 탭을 여세요. 이곳에서 관리자는 **플러그인 사용 요청**이나 **새 MCP 서버 등록 요청**을 검토합니다. MCP 서버 요청이 있으면 **서버 이름**, **게시자**, **요청자**, **요청일**과 제공할 도구를 살펴보세요. 목록이 비어 있으면 탭 위치를 확인한 뒤 다음 단계로 넘어가세요.
 3. **모든 에이전트 → 요청**에서는 에이전트의 게시를 검토합니다. **도구 → 요청(미리 보기)**에서는 에이전트가 사용할 도구를 검토합니다. MCP 서버는 등록 승인 뒤 필요한 Microsoft Entra 권한에 동의해야 제작 화면에서 사용할 수 있습니다. 승인 판단과 도구 권한 확인은 [MCP 서버 등록 요청 심사 실습]({{ '/labs/protection/3-2/' | relative_url }})에서 진행합니다.
 
-## <span class="step-kicker">Step 9</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
+## <span class="step-kicker">Step 9</span> 에이전트 설정에서 조직 정책 살펴보기
 {: #step-9}
+
+왼쪽 메뉴에서 **에이전트 → 설정**을 선택하세요. **에이전트 설정**에서 조직의 공유 및 액세스 범위, 여러 에이전트에 적용할 관리 규칙, 외부 플랫폼 연결 등을 확인할 수 있습니다.
+
+{% include figure.html file="workshop-agent-settings.png" caption="Microsoft 365 관리 센터의 에이전트 설정 목록" credit="workshop" %}
+
+| 확인할 설정 | 어떤 때 사용하나요? |
+| --- | --- |
+| **공유** | Microsoft 365 Copilot의 에이전트 작성기로 만든 에이전트를 조직 안에서 누가 어떤 방식으로 공유할 수 있는지 정합니다. |
+| **사용자 액세스** | 에이전트와 플러그인을 사용할 수 있는 사용자 또는 그룹 범위를 정합니다. |
+| **에이전트 및 플러그인 액세스** | Microsoft, 내 조직, 외부 게시자가 만든 에이전트와 플러그인 중 조직에 허용할 범주를 정합니다. |
+| **에이전트 관리 규칙** | 조건에 맞는 에이전트에 작업을 일괄 적용합니다. 예를 들어 에이전트 작성기로 만든 에이전트의 소유자가 퇴사하면 이전 소유자의 관리자에게 재할당할 대상을 확인할 수 있습니다. |
+| **정책 템플릿** | 에이전트에 적용할 보안 정책과 제어를 미리 묶어 반복해서 사용합니다. |
+| **게이트웨이** | 게이트웨이 플랫폼을 통해 에이전트와 도구를 등록하고 관리합니다. |
+| **연결된 플랫폼** | 외부 에이전트 플랫폼이나 도구 카탈로그를 연결하고 동기화할 정보를 확인합니다. |
+| **에이전트 활동 동기화** | 선택한 에이전트의 추적 정보를 지정한 Application Insights 리소스로 보냅니다. |
+| **에이전트 피드백 공유** | 사용자가 남긴 평가와 의견을 에이전트 개발자에게 전달할 범위를 정합니다. |
+| **태그** | 부서나 업무 용도 등으로 에이전트를 분류하고, 레지스트리나 지도에서 찾기 쉽게 합니다. |
+| **AI 가치** | 화면에 표시되는 경우 AI 가치 지표의 사용 여부와 계산에 필요한 입력값을 확인합니다. |
+
+**사용자 액세스**와 **에이전트 및 플러그인 액세스**를 차례로 열어, 어떤 설정에서 **사용할 사람**을 보고 어떤 설정에서 **허용할 게시자 범주**를 보는지 확인하세요. 이어 **에이전트 관리 규칙**에서 소유자 재할당 규칙의 위치를 찾아보세요. 이 단계에서는 현재 설정을 조회합니다.
+
+## <span class="step-kicker">Step 10</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
+{: #step-10}
 
 - **신원과 접근 권한**은 Microsoft Entra에서, **문서와 민감정보 보호**는 Microsoft Purview에서, **위험 경고와 인시던트 조사**는 Microsoft Defender에서 이어서 다룹니다.
 - [실습 2 · 재무 에이전트 만들기]({{ '/labs/publish/1-1/' | relative_url }})부터 사원 역할로 전환해 Copilot Studio에서 내 재무 에이전트를 만드세요.
@@ -152,6 +175,7 @@ permalink: /labs/publish/overview/
 - [Defender for Endpoint의 로컬 AI 에이전트 탐지](https://learn.microsoft.com/ko-kr/defender-endpoint/discover-local-ai-agents)
 - [Microsoft 365 관리 센터의 섀도 AI](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-shadow-ai)
 - [Microsoft 365 관리 센터의 도구 개요](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview)
+- [Microsoft 365 관리 센터의 에이전트 설정](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings)
 - [MCP 서버 등록 요청 검토와 승인](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers#review-and-approve-mcp-requests)
 
 </details>
