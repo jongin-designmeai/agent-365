@@ -117,8 +117,26 @@ permalink: /labs/publish/overview/
 
 섀도 AI는 미리 보기 기능입니다. 실제 탐지 결과는 Frontier 참여 여부와 Microsoft Defender for Endpoint가 설정된 장치 등 실습 환경에 따라 달라집니다.
 
-## <span class="step-kicker">Step 8</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
+## <span class="step-kicker">Step 8</span> 도구 레지스트리와 도구 요청 살펴보기
 {: #step-8}
+
+왼쪽 메뉴에서 **에이전트 → 도구 → 레지스트리**를 여세요. 에이전트가 SharePoint 파일 정보를 조회하거나 다른 서비스에 작업을 요청할 때 사용하는 도구를 확인하는 화면입니다.
+
+{% include figure.html file="workshop-agent-tools-registry.png" caption="도구 레지스트리의 유형 카드, 검색과 필터, 요청(미리 보기) 탭" credit="workshop" %}
+
+| 확인할 항목 | 어떤 용도로 쓰이나요? |
+| --- | --- |
+| **플러그인** | 에이전트에 기능을 추가하는 설치 패키지입니다. 기술이나 MCP 서버 같은 구성 요소를 묶어 제공할 수 있습니다. |
+| **기술** | 에이전트가 특정 작업을 반복해서 수행할 때 재사용하는 지침이나 워크플로입니다. |
+| **MCP 서버** | 에이전트가 호출할 수 있는 도구와 리소스를 표준 방식으로 제공합니다. 한 서버가 여러 도구를 제공할 수 있습니다. |
+| **커넥터** | SharePoint 같은 서비스나 데이터 원본에 연결합니다. 이 화면에서 커넥터 사용 현황을 보고, 커넥터 정책은 Power Platform 관리 센터에서 설정합니다. |
+
+1. 유형 카드에서 **MCP 서버**를 선택하고 화면에 있는 항목 하나의 **이름**, **상태**, **게시자**를 확인하세요. 검색창과 **상태**, **게시자** 필터의 위치도 찾아보세요.
+2. **요청(미리 보기)** 탭을 여세요. 이곳에서 관리자는 **플러그인 사용 요청**이나 **새 MCP 서버 등록 요청**을 검토합니다. MCP 서버 요청이 있으면 **서버 이름**, **게시자**, **요청자**, **요청일**과 제공할 도구를 살펴보세요. 목록이 비어 있으면 탭 위치를 확인한 뒤 다음 단계로 넘어가세요.
+3. **모든 에이전트 → 요청**에서는 에이전트의 게시를 검토합니다. **도구 → 요청(미리 보기)**에서는 에이전트가 사용할 도구를 검토합니다. MCP 서버는 등록 승인 뒤 필요한 Microsoft Entra 권한에 동의해야 제작 화면에서 사용할 수 있습니다. 승인 판단과 도구 권한 확인은 [MCP 서버 등록 요청 심사 실습]({{ '/labs/protection/3-2/' | relative_url }})에서 진행합니다.
+
+## <span class="step-kicker">Step 9</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
+{: #step-9}
 
 - **신원과 접근 권한**은 Microsoft Entra에서, **문서와 민감정보 보호**는 Microsoft Purview에서, **위험 경고와 인시던트 조사**는 Microsoft Defender에서 이어서 다룹니다.
 - [실습 2 · 재무 에이전트 만들기]({{ '/labs/publish/1-1/' | relative_url }})부터 사원 역할로 전환해 Copilot Studio에서 내 재무 에이전트를 만드세요.
@@ -133,5 +151,7 @@ permalink: /labs/publish/overview/
 - [에이전트 게시 요청 관리](https://learn.microsoft.com/ko-kr/microsoft-365/admin/manage/agent-requests)
 - [Defender for Endpoint의 로컬 AI 에이전트 탐지](https://learn.microsoft.com/ko-kr/defender-endpoint/discover-local-ai-agents)
 - [Microsoft 365 관리 센터의 섀도 AI](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-shadow-ai)
+- [Microsoft 365 관리 센터의 도구 개요](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview)
+- [MCP 서버 등록 요청 검토와 승인](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers#review-and-approve-mcp-requests)
 
 </details>
