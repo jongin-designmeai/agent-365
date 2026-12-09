@@ -103,7 +103,7 @@ h3 { margin: 1.2em 0 .5em; font-size: 1.17rem; }
 article { line-height: 1.82; }
 article ol:not(.lesson-list), article ul, .step-index ol { padding-inline-start: 1.65em; }
 article li { margin: .6em 0; padding-left: .15em; }
-article ol:not(.lesson-list) > li::marker, .step-index li::marker { color: var(--accent); font-weight: 740; }
+article ol:not(.lesson-list) > li::marker, .step-index li::marker, article .procedure-number { color: var(--accent); font-weight: 740; }
 code { background: var(--code); color: var(--text); font: 500 .90em/1.55 ui-monospace, Pretendard, monospace; padding: .11em .33em; border-radius: 4px; }
 .agent-instructions { margin: 1em 0; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
 .agent-instructions pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .65em 0 0; }
