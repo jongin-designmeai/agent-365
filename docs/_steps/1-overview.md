@@ -55,17 +55,28 @@ permalink: /labs/publish/overview/
 
 같은 화면에서 **등록된 에이전트 수**와 **실제로 사용한 사람 수**를 각각 찾아보세요. 실습 환경에 사용 기록이 비어 있으면 첨부 화면에서 확인합니다.
 
-## <span class="step-kicker">Step 4</span> 기존 에이전트와 게시 요청을 찾는 곳 구분하기
+## <span class="step-kicker">Step 4</span> 모든 에이전트의 레지스트리에서 상세 확인하기
 {: #step-4}
 
-1. **Agents → All agents → Registry**를 여세요. 강사가 안내한 기존 에이전트가 있으면 검색하세요. 지정된 예제가 없으면 목록에서 열 수 있는 항목 하나를 선택하세요.
-2. 상세에서 **Owner(소유자)**와 **Entra Agent ID**가 표시되는 위치를 확인하세요. **Data & Tools(데이터 및 도구)** 탭에서는 연결된 지식 원본과 도구가 표시되는 위치를 찾으세요. 항목이 비어 있으면 화면 예시와 비교하세요.
-3. **All agents → Requests(요청)**를 열어 요청 이름과 상태가 표시되는 열을 찾으세요. 목록이 비어 있으면 아래 캡처로 화면을 확인하세요. 이 단계에서는 요청 목록을 조회합니다.
+왼쪽 메뉴에서 **에이전트 → 모든 에이전트**를 열고 **레지스트리** 탭을 선택하세요. 이 화면에서 조직에 등록된 에이전트의 상태와 사용 현황을 한 행씩 확인할 수 있습니다.
 
-{% include figure.html file="slide-27.png" caption="조직에 등록된 에이전트를 찾는 Registry 목록" %}
+{% include figure.html file="workshop-agent-registry.png" caption="왼쪽의 모든 에이전트 메뉴에서 레지스트리 탭을 여는 위치" credit="workshop" %}
+
+| 화면에서 볼 곳 | 확인할 내용 |
+| --- | --- |
+| **요약 카드** | **합계**는 등록된 에이전트 수입니다. **위험한 상태**와 **소유자 없음**에서 관리가 필요한 항목을 찾으세요. |
+| **검색 및 필터** | 검색창에 에이전트 이름을 입력하세요. **상태**, **게시자 유형**, **플랫폼**, **채널**로 범위를 좁힐 수 있습니다. **플랫폼 → Copilot Studio**를 선택하고 어떤 항목이 남는지 확인하세요. |
+| **상태·플랫폼·위험** | **초안 작성**, **사용 가능**처럼 에이전트의 현재 상태를 확인하세요. **플랫폼**은 제작 위치를, **위험**은 목록에 표시된 위험 신호를 보여줍니다. |
+| **활성 사용자·총 세션 수** | **활성 사용자**는 해당 에이전트를 사용한 사람 수이고, **총 세션 수**는 집계된 사용 세션 수입니다. 캡처에서 **활성 사용자 1명, 총 세션 수 4회**인 행을 찾아 두 열을 비교해 보세요. |
+
+1. 3단계에서 고른 이름으로 검색하세요. 실습 환경에 해당 에이전트가 없으면 목록의 기존 에이전트 하나를 선택하세요. 필터가 검색을 제한하면 해당 필터를 해제하세요.
+2. 에이전트 이름을 눌러 상세 화면을 여세요. **소유자**, **Entra Agent ID**, **데이터 및 도구**에서 운영 담당자, 신원 식별값, 연결된 지식 원본과 도구가 표시되는 위치를 확인하세요.
+
 {% include figure.html file="slide-28.png" caption="에이전트 상세에서 소유자와 Entra Agent ID를 확인하는 위치" %}
 
-{% include figure.html file="slide-19.png" caption="게시 요청 유형과 상태를 확인하는 Requests 목록" %}
+**요청** 탭에는 검토할 게시 요청이 표시됩니다. 탭을 열어 요청 이름과 상태를 찾고, 앞서 본 **레지스트리**의 에이전트 목록과 비교하세요. **로컬 에이전트** 탭이 보이면 위치를 확인하세요.
+
+{% include figure.html file="slide-19.png" caption="요청 탭에서 게시 요청 유형과 상태를 확인하는 위치" %}
 
 ## <span class="step-kicker">Step 5</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
 {: #step-5}
@@ -81,5 +92,6 @@ permalink: /labs/publish/overview/
 
 - [Microsoft Agent 365 개요](https://learn.microsoft.com/ko-kr/microsoft-agent-365/overview)
 - [Microsoft 365 관리 센터의 에이전트 개요](https://learn.microsoft.com/ko-kr/microsoft-agent-365/admin/agent-365-overview)
+- [Microsoft 365 관리 센터의 에이전트 레지스트리](https://learn.microsoft.com/ko-kr/microsoft-agent-365/admin/agent-registry-overview)
 
 </details>
