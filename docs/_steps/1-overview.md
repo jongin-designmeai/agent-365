@@ -9,21 +9,25 @@ minutes: 8
 permalink: /labs/publish/overview/
 ---
 
-## <span class="step-kicker">Step 1</span> Microsoft 365 관리 센터에서 개요 열기
+## <span class="step-kicker">Step 1</span> Agent 365 개요에서 모든 에이전트 탐색하기
 {: #step-1}
 
 1. 에이전트 관리자 역할의 실습 계정으로 {% include admin-center-url.html %}에 로그인하세요. 오른쪽 위 계정 메뉴에서 안내받은 실습 테넌트가 맞는지 확인하세요.
 2. 왼쪽 메뉴에서 **Agents(에이전트) → Overview(개요)**를 여세요. **Agents**가 안 보이면 **Show all(모두 표시)**을 펼치세요.
-3. 관리 메뉴에 접근할 수 없으면 강사의 화면이나 [Microsoft의 개요 안내](https://adoption.microsoft.com/files/agents/MicrosoftAgent365GetStartedGuideMAC.pdf#page=4)를 보면서 단계별 항목의 위치를 확인하세요.
+3. **Agent 365 개요**의 **에이전트 레지스트리(Agent registry)** 카드에서 **모든 에이전트 탐색(Explore All agents)**을 누르세요. **모든 에이전트 → 레지스트리**에서 등록된 에이전트 목록이 열리는지 확인하세요.
+
+{% include figure.html file="workshop-agent-overview-explore-all-agents.png" caption="Agent 365 개요의 에이전트 레지스트리 카드에서 모든 에이전트 탐색 선택" credit="workshop" %}
+
+관리 메뉴에 접근할 수 없으면 위 캡처의 빨간 테두리에서 버튼 위치를 확인하세요.
 
 ## <span class="step-kicker">Step 2</span> 조직의 에이전트 현황과 조치할 항목 읽기
 {: #step-2}
 
-개요에서 아래 카드의 숫자와 연결된 메뉴를 확인하세요. 표시되는 카드와 수치는 실습 테넌트에 따라 달라질 수 있습니다.
+왼쪽 메뉴의 **에이전트 → 개요**로 돌아가 아래 카드의 숫자와 연결된 메뉴를 확인하세요. 표시되는 카드와 수치는 실습 테넌트에 따라 달라질 수 있습니다.
 
 | 확인할 항목 | 화면에서 읽을 내용 |
 | --- | --- |
-| **Agent registry** | 조직 인벤토리에 어떤 에이전트가 들어 있는지 확인할 수 있습니다. **Explore All agents**로 목록을 여세요. |
+| **에이전트 레지스트리(Agent registry)** | 조직에 등록된 전체 에이전트 수를 확인하고, Step 1에서 연 목록이 어디에 연결되는지 확인하세요. |
 | **Active users** | 표시된 기간에 에이전트와 상호작용한 사용자 수를 보여줍니다. 개요에서 집계 기간을 함께 확인하세요. |
 | **Agents at risk** | 위험 신호가 표시된 에이전트를 찾는 출발점입니다. 항목이 있으면 **Manage agent risks**를 선택해 위험 필터가 적용된 목록을 확인하세요. |
 | **Agents without owners** | 담당자가 지정되지 않은 에이전트를 찾는 항목입니다. 상세 목록으로 들어가는 위치를 확인하세요. |
