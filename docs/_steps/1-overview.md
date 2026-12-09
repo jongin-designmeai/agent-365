@@ -74,7 +74,7 @@ permalink: /labs/publish/overview/
 
 {% include figure.html file="slide-28.png" caption="에이전트 상세에서 소유자와 Entra Agent ID를 확인하는 위치" %}
 
-## <span class="step-kicker">Step 5</span> 요청, 로컬 에이전트와 Agent Map 살펴보기
+## <span class="step-kicker">Step 5</span> 요청과 로컬 에이전트 살펴보기
 {: #step-5}
 
 **에이전트 → 모든 에이전트** 화면에서 **요청**과 **로컬 에이전트** 탭을 차례로 여세요. 아래 캡처의 빨간 테두리에 두 탭이 표시되어 있습니다.
@@ -91,7 +91,8 @@ permalink: /labs/publish/overview/
 
 업무용 PC 등 장치에서 발견된 지원 대상 AI 에이전트를 살펴보는 곳입니다. 항목이 표시되면 이름을 열어 어떤 에이전트가 발견됐는지, 장치 정보가 표시되는지 확인하세요. 목록이 비어 있거나 탭이 표시되지 않으면 아래 Microsoft Learn의 탐지 화면을 참고하세요. 로컬 탐지에는 Microsoft Defender for Endpoint에 등록된 장치와 지원되는 에이전트가 필요합니다. 자세한 화면은 [업무용 PC의 로컬 에이전트 선택 데모]({{ '/labs/protection/3-2/' | relative_url }}#local-agent-demo)에서 이어서 살펴봅니다.
 
-### Agent Map
+## <span class="step-kicker">Step 6</span> Agent Map에서 에이전트 찾기
+{: #step-6}
 
 왼쪽 메뉴에서 **에이전트 → Agent map**을 눌러 **에이전트 맵**을 여세요. 지도에 표시된 원은 에이전트 묶음입니다. 예시의 **Copilot Studio (9)**는 해당 묶음에 에이전트가 9개 있다는 뜻입니다.
 
@@ -101,8 +102,8 @@ permalink: /labs/publish/overview/
 2. **Copilot Studio** 묶음을 눌러 개별 에이전트를 찾으세요. 이름을 알고 있다면 왼쪽 검색창을 사용하고, **상태**, **게시자 유형**, **플랫폼**, **채널** 등의 필터로 범위를 좁히세요. 지도가 작게 보이면 상단의 **+ / −**로 확대하거나 축소하세요.
 3. 지도에서 에이전트 하나를 선택해 상세 정보를 살펴보세요. 연결이 표시되면 어떤 항목과 연결되어 있는지 확인하세요. 실습 환경에서 맵을 열 수 없으면 위 화면에서 묶음과 필터의 위치를 확인하세요.
 
-## <span class="step-kicker">Step 6</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
-{: #step-6}
+## <span class="step-kicker">Step 7</span> 어떤 작업을 어느 관리 화면에서 하는지 연결하기
+{: #step-7}
 
 - **신원과 접근 권한**은 Microsoft Entra에서, **문서와 민감정보 보호**는 Microsoft Purview에서, **위험 경고와 인시던트 조사**는 Microsoft Defender에서 이어서 다룹니다.
 - [실습 2 · 재무 에이전트 만들기]({{ '/labs/publish/1-1/' | relative_url }})부터 사원 역할로 전환해 Copilot Studio에서 내 재무 에이전트를 만드세요.
