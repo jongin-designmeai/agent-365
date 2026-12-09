@@ -14,12 +14,25 @@
   apply(mode);
 
   document.addEventListener("DOMContentLoaded", () => {
-    const select = document.getElementById("theme");
-    select.value = mode;
-    select.closest("label").hidden = false;
-    select.addEventListener("change", () => {
-      apply(select.value);
-      try { localStorage.setItem(key, select.value); } catch {}
-    });
+    const control = document.querySelector(".theme-control");
+    if (!control) return;
+
+    const buttons = control.querySelectorAll("[data-theme-choice]");
+    function showSelection(value) {
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.dataset.themeChoice === value));
+      }
+    }
+
+    showSelection(mode);
+    control.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        mode = button.dataset.themeChoice;
+        apply(mode);
+        showSelection(mode);
+        try { localStorage.setItem(key, mode); } catch {}
+      });
+    }
   });
 })();
