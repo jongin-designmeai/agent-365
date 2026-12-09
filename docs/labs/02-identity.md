@@ -8,7 +8,7 @@ description: Microsoft Entra ID에서 재무 에이전트의 신원과 담당자
 
 ## 시작하기 전에
 
-[Registry에서 확인한 팀 에이전트 이름과 ID]({{ '/labs/publish/1-9/' | relative_url }}), 팀 카탈로그·보안 그룹 이름, 조회 호출의 대상 리소스를 준비하세요.
+[워크숍 1에서 배포한 재무 에이전트]({{ '/labs/publish/1-9/' | relative_url }})의 이름, 팀 카탈로그·보안 그룹 이름, 조회 호출의 대상 리소스를 준비하세요. Entra Agent ID는 이 워크숍의 첫 실습에서 확인합니다.
 
 {% include step-list.html %}
 
