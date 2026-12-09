@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/agent-365.svg' | relative_url }}">
   <script src="{{ '/assets/theme.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
   <link rel="preload" href="{{ '/assets/fonts/PretendardVariable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}?v={{ site.github.build_revision }}">
+  <script src="{{ '/assets/student-number.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -22,7 +23,7 @@
     <summary>주제 및 실습 선택{% if page.step %}<b>실습 {{ page.step }}</b>{% endif %}</summary>
     {% include navigation.html %}
   </details>
-  <div class="wrap shell">
+  <div class="shell">
     <aside class="rail">{% include navigation.html %}</aside>
     <main id="main"{% if page.url == '/' %} class="landing"{% endif %}>
       {% if page.chapter %}
@@ -41,10 +42,7 @@
         <h1>{{ page.title }}</h1>
         <p>{{ page.description }}</p>
         {% if page.step %}
-          <dl class="step-meta">
-            <div><dt>사용할 계정</dt><dd>{{ page.role }}</dd></div>
-            <div><dt>예상 실습 시간</dt><dd>{{ page.minutes }}분</dd></div>
-          </dl>
+          <p class="step-meta">예상 실습 시간 <strong>{{ page.minutes }}분</strong></p>
         {% endif %}
       </header>
       <article>
