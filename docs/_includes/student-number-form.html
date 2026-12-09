@@ -1,0 +1,8 @@
+<form class="student-number-form" hidden>
+  <div class="student-number-controls">
+    <label for="{{ include.input_id }}">수강생 번호</label>
+    <input id="{{ include.input_id }}" name="student-number" type="text" inputmode="numeric" pattern="[0-9]+" required autocomplete="off" placeholder="예: 61">
+    <button type="submit">적용</button>
+  </div>
+  <p role="status" class="student-number-status"></p>
+</form>

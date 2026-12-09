@@ -1,8 +1,10 @@
 const studentNumberKey = "agent365.studentNumber";
 const validStudentNumber = /^[0-9]+$/;
-const numberForm = document.querySelector("#student-number-form");
-const numberInput = document.querySelector("#student-number");
-const numberStatus = document.querySelector("#student-number-status");
+const numberForms = Array.from(document.querySelectorAll(".student-number-form"), (form) => ({
+  form,
+  input: form.elements.namedItem("student-number"),
+  status: form.querySelector(".student-number-status"),
+}));
 const personalizedNodes = [];
 const walker = document.createTreeWalker(document.querySelector("#main"), NodeFilter.SHOW_TEXT);
 
@@ -20,7 +22,10 @@ function showStudentNumber(value) {
       .replaceAll("student번호@ikss.kr", "student" + number + "@ikss.kr")
       .replaceAll("Finance Insights-수강생번호", "Finance Insights-" + number) : original;
   }
-  if (numberInput) numberInput.value = number;
+  for (const { input, status } of numberForms) {
+    input.value = number;
+    status.textContent = "";
+  }
 }
 
 try {
@@ -33,19 +38,19 @@ window.addEventListener("storage", (event) => {
   if (event.key === studentNumberKey || event.key === null) showStudentNumber(event.newValue);
 });
 
-if (numberForm) {
-  numberForm.hidden = false;
-  numberForm.addEventListener("submit", (event) => {
+for (const { form, input, status } of numberForms) {
+  form.hidden = false;
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const number = numberInput.value;
+    const number = input.value;
     if (!validStudentNumber.test(number)) return;
 
     showStudentNumber(number);
     try {
       localStorage.setItem(studentNumberKey, number);
-      numberStatus.textContent = number + "번을 적용했습니다.";
+      status.textContent = number + "번을 적용했습니다.";
     } catch {
-      numberStatus.textContent = "이 페이지에 적용했습니다. 브라우저가 번호 저장을 허용하지 않습니다.";
+      status.textContent = "이 페이지에 적용했습니다. 브라우저가 번호 저장을 허용하지 않습니다.";
     }
   });
 }
