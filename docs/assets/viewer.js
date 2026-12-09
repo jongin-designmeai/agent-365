@@ -1,5 +1,5 @@
 document.querySelectorAll("[data-copy-button]").forEach((button) => {
-  const target = button.closest(".portal-address, .agent-instructions").querySelector("[data-copy-target], pre code");
+  const target = button.closest(".agent-instructions")?.querySelector("pre code");
   if (!target) return;
 
   button.hidden = false;
