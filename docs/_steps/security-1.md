@@ -9,9 +9,9 @@ minutes: 25
 permalink: /labs/security/risk-detection/
 ---
 
-[Microsoft 원본 5장 · 에이전트 리스크 탐지](https://microsoft.github.io/agent-365-guide/#ch5)
+**DLP(Data Loss Prevention, 데이터 손실 방지)**는 민감 정보를 감지하고 정책에 따라 사용이나 공유를 제한합니다. 이 실습에서는 신용 카드 번호가 담긴 Teams 메시지의 전송을 차단합니다.
 
-Teams에서 민감 정보가 든 메시지를 제한하고, 커뮤니케이션 규정 준수에서 에이전트 상호작용을 검토합니다. 이어 내부 위험 관리(IRM)에서 에이전트 활동을 위험 지표와 연결하고 DSPM에서 보호 상태와 보고서를 확인합니다.
+**DSPM(Data Security Posture Management, 데이터 보안 태세 관리)**은 데이터 보호 상태와 위험 활동을 모아 보여줍니다. 실습에서는 에이전트의 보호 상태와 위험한 상호작용을 확인합니다.
 
 | 기능 | 확인할 결과 |
 | --- | --- |
