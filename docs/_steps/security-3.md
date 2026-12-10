@@ -2,16 +2,16 @@
 layout: guide
 chapter: 3
 step: 3
-title: 에이전트 런타임 보호
-description: Defender에서 Copilot Studio 보호를 확인하고, 실시간 보호 규칙과 경고·도구 호출 기록을 대조합니다.
+title: 에이전트 실행 중 실시간 보호
+description: Defender에서 Copilot Studio 에이전트의 실시간 보호 규칙을 확인하고, 경고와 도구 호출 기록을 대조합니다.
 role: "애플리케이션·보안 관리자 → Power Platform 관리자 → 보안 분석가"
 minutes: 25
 permalink: /labs/security/runtime-protection/
 ---
 
-[Microsoft 원본 7장 · 에이전트 런타임 보호](https://microsoft.github.io/agent-365-guide/#ch7)
+[Microsoft 원본 7장 · 에이전트 실행 중 실시간 보호](https://microsoft.github.io/agent-365-guide/#ch7)
 
-Defender에 Agent 365 활동을 연결하고, Copilot Studio 에이전트의 실시간 보호 규칙과 탐지 증거를 확인합니다. Copilot Studio의 실시간 보호는 **표준 에이전트 하네스**에서 지원되며 검사 지점은 **도구 호출**입니다. 자동 온보딩을 사용하는 환경에서는 연결 상태와 규칙을 먼저 확인하세요. 원본의 인증용 앱과 Power Platform 설정 절차는 아래 **기존 연결 방식**에 담았습니다. [Microsoft Learn · 실시간 보호의 적용 범위](https://learn.microsoft.com/ko-kr/defender-xdr/security-for-ai/ai-agent-real-time-protection#how-real-time-protection-works)
+Defender에 Agent 365 활동을 연결하고, Copilot Studio 에이전트의 실시간 보호 규칙과 탐지 증거를 확인합니다. Copilot Studio의 실시간 보호는 **표준 에이전트 하네스**에서 지원되며 에이전트가 **도구를 호출할 때** 검사합니다. 자동으로 연결된 환경에서는 연결 상태와 규칙을 먼저 확인하세요. 이전 방식으로 연결된 환경은 아래 **기존 연결 방식**에서 인증용 앱과 Power Platform 설정을 확인하세요. [Microsoft Learn · 실시간 보호의 적용 범위](https://learn.microsoft.com/ko-kr/defender-xdr/security-for-ai/ai-agent-real-time-protection#how-real-time-protection-works)
 
 | 단계 | 작업 | 확인 결과 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Defender에 Agent 365 활동을 연결하고, Copilot Studio 에이전트의 실
 ## <span class="step-kicker">Step 1</span> Defender에 Microsoft 365 활동 연결
 {: #step-1}
 
-Defender의 **설정 → AI 보안 → 시작**에서 **Microsoft 365 커넥터**를 엽니다. 원본의 연결에는 애플리케이션 관리자와 보안 관리자 역할이 사용됩니다. [Microsoft Learn · Defender AI 보안 연결](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai)
+Defender의 **설정 → AI 보안 → 시작**에서 **Microsoft 365 커넥터**를 여세요. 연결을 설정하려면 애플리케이션 관리자와 보안 관리자 역할이 필요합니다. [Microsoft Learn · Defender AI 보안 연결](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai)
 
 {% include figure.html file="slide-66a.png" caption="Defender AI 보안의 시작 메뉴" %}
 
@@ -54,7 +54,7 @@ Defender의 **설정 → AI 보안 → 시작 → Copilot Studio**에서 기존 
 
 ### 2. 인증용 앱과 페더레이션 자격 증명 확인
 
-Microsoft Learn의 기존 연결 안내에서 **Create-CopilotWebhookApp.ps1**을 받을 수 있습니다. 원본은 Windows PowerShell에서 이 스크립트로 Entra 앱 등록과 **페더레이션된 자격 증명(FIC)**을 만드는 흐름입니다. 아래 명령의 테넌트 ID와 엔드포인트는 예시입니다. 기존 교육 환경을 확인할 때는 설정된 앱과 자격 증명을 Entra에서 대조하세요. 스크립트의 매개변수와 수동 구성 경로는 공식 문서를 확인할 수 있습니다. [Microsoft Learn · 기존 외부 위협 탐지 연결](https://learn.microsoft.com/ko-kr/microsoft-copilot-studio/external-security-provider#step-1-configure-a-microsoft-entra-application)
+기존 연결 방식에서는 Windows PowerShell에서 **Create-CopilotWebhookApp.ps1**을 실행해 Entra 앱과 **페더레이션된 자격 증명(FIC)**을 등록합니다. 아래 명령의 테넌트 ID와 엔드포인트는 예시입니다. 연결된 실습 환경에서는 등록된 앱과 자격 증명을 Entra에서 확인하세요. 스크립트와 수동으로 설정하는 절차는 Microsoft Learn에서 확인할 수 있습니다. [Microsoft Learn · 기존 외부 위협 탐지 연결](https://learn.microsoft.com/ko-kr/microsoft-copilot-studio/external-security-provider#step-1-configure-a-microsoft-entra-application)
 
 ```powershell
 .\Create-CopilotWebhookApp.ps1 -TenantId "11111111-2222-3333-4444-555555555555" -Endpoint "https://provider.example.com/threat_detection/copilot" -DisplayName "Copilot Security Integration - Lab" -FICName "LabFIC"
@@ -87,7 +87,7 @@ Power Platform 관리자 계정으로 **Power Platform 관리 센터 → 보안 
 ## <span class="step-kicker">Step 3</span> 감사와 차단 규칙 비교
 {: #step-3}
 
-**Defender → 설정 → AI 보안 → 정책 및 규칙 → 실시간 보호**에서 기본 규칙을 확인하세요. 기본 **감사(Audit)**는 조건에 일치한 활동을 기록합니다. 차단을 시연할 때는 **규칙 만들기**에서 사용자 지정 규칙을 만들고 실습 에이전트로 범위를 지정하세요. [Microsoft Learn · 실시간 보호 규칙 설정](https://learn.microsoft.com/ko-kr/defender-xdr/security-for-ai/ai-agent-real-time-protection#configure-real-time-protection-rules)
+**Defender → 설정 → AI 보안 → 정책 및 규칙 → 실시간 보호**에서 기본 규칙을 확인하세요. 기본 **감사(Audit)**는 조건에 일치한 활동을 기록합니다. 차단 동작을 확인할 때는 **규칙 만들기**에서 사용자 지정 규칙을 만들고 실습 에이전트로 범위를 지정하세요. [Microsoft Learn · 실시간 보호 규칙 설정](https://learn.microsoft.com/ko-kr/defender-xdr/security-for-ai/ai-agent-real-time-protection#configure-real-time-protection-rules)
 
 {% include figure.html file="slide-76.png" caption="Defender의 실시간 보호 사용자 지정 규칙을 만드는 위치" %}
 
@@ -114,7 +114,7 @@ Power Platform 관리자 계정으로 **Power Platform 관리 센터 → 보안 
 
 {% include figure.html file="rt-detail.png" caption="경고 상세에서 에이전트, 대화와 도구 호출을 대조" %}
 
-### 2. 고급 헌팅에서 에이전트 인벤토리와 연결
+### 2. 고급 헌팅에서 경고와 에이전트 정보 대조
 
 **고급 헌팅 → AlertEvidence**에서 에이전트 증거 행을 찾아 **AdditionalFields**의 Agent ID를 확인하세요. 해당 값과 **AgentsInfo.EntraAgentId**를 맞춰 이름, 소유자, 운영 상태, 선언된 도구와 MCP 서버, 권한 및 게시 상태를 대조합니다. **AgentsInfo**가 기존 AIAgentsInfo를 대체합니다. [Microsoft Learn · AgentsInfo 스키마](https://learn.microsoft.com/ko-kr/defender-xdr/advanced-hunting-agentsinfo-table)
 
@@ -134,7 +134,7 @@ CloudAppEvents
 | order by Timestamp desc
 ```
 
-**BehaviorInfo**에서 수집된 보호 동작을 확인하세요. Microsoft Learn은 지원되는 보호 이벤트와 Prompt Shields 이벤트를 이 표에서 확인할 수 있다고 안내합니다. 원본 실습의 기존 Copilot Studio 구성에서는 차단 동작이 로그에 표시되지 않았습니다. 그러한 환경에서는 Teams의 결과, 적용한 규칙, 경고 및 게이트웨이 호출 기록을 각각 확인하세요. [Microsoft Learn · 보호 이벤트 기록 범위](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection#how-real-time-protection-works)
+**BehaviorInfo**에서 수집된 보호 동작을 확인하세요. 지원되는 보호 동작과 Prompt Shields 이벤트가 이 표에 기록됩니다. 기존 Copilot Studio 연결 방식에서 차단 기록이 보이지 않으면 Teams의 결과, 적용한 규칙, 경고 및 게이트웨이 호출 기록을 각각 확인하세요. [Microsoft Learn · 보호 이벤트 기록 범위](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection#how-real-time-protection-works)
 
 | 모의 기록 | 확인할 항목 |
 | --- | --- |

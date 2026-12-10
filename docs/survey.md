@@ -2,7 +2,7 @@
 layout: guide
 title: 교육 설문조사
 permalink: /survey/
-description: KOSS Agent 365 Hands-on 교육에 참여한 소감을 남겨 주세요.
+description: KOSS Agent 365 실습 교육에 참여한 소감을 남겨 주세요.
 survey_url: https://forms.cloud.microsoft/r/UsvnpRPnyq
 ---
 

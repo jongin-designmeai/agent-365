@@ -2,16 +2,16 @@
 layout: guide
 chapter: 3
 step: 1
-title: 에이전트 리스크 탐지
-description: Teams DLP 차단, 커뮤니케이션 규정 준수 검토, 내부 위험 관리 경고와 DSPM을 확인합니다.
+title: 에이전트 위험 탐지
+description: Purview에서 Teams 메시지 차단 결과를 확인하고, 커뮤니케이션 규정 준수와 내부 위험 관리 경고, DSPM의 에이전트 활동을 살펴봅니다.
 role: "Purview 정책 관리자와 검토자 → Teams 테스트 사용자"
 minutes: 25
 permalink: /labs/security/risk-detection/
 ---
 
-**DLP(Data Loss Prevention, 데이터 손실 방지)**는 민감 정보를 감지하고 정책에 따라 사용이나 공유를 제한합니다. 이 실습에서는 신용 카드 번호가 담긴 Teams 메시지가 차단되는지 확인합니다.
+**데이터 손실 방지(DLP)**는 민감 정보를 감지하고 정책에 따라 사용이나 공유를 제한합니다. 이 실습에서는 신용 카드 번호가 담긴 Teams 메시지가 차단되는지 확인합니다.
 
-**DSPM(Data Security Posture Management, 데이터 보안 태세 관리)**은 데이터 보호 상태와 위험 활동을 모아 보여줍니다. 실습에서는 에이전트의 보호 상태와 위험한 상호작용을 확인합니다.
+**데이터 보안 태세 관리(DSPM)**는 데이터 보호 상태와 위험 활동을 모아 보여줍니다. 실습에서는 에이전트의 보호 상태와 위험한 상호작용을 확인합니다.
 
 | 기능 | 확인할 결과 |
 | --- | --- |
@@ -21,7 +21,7 @@ permalink: /labs/security/risk-detection/
 | 내부 위험 관리 | 설정한 트리거와 지표에 따라 생성된 위험 경고 |
 | DSPM | 에이전트별 보호 상태, 보고서와 활동 세부 정보 |
 
-## <span class="step-kicker">Step 1</span> 감사 수집 준비
+## <span class="step-kicker">Step 1</span> 감사 로그 확인 준비
 {: #step-1}
 
 [Microsoft Purview(https://purview.microsoft.com/)](https://purview.microsoft.com/)의 **감사**에서 수집 상태를 확인하세요. 수집이 켜져 있으면 테스트 계정의 알려진 활동을 최근 시각으로 검색하세요. DLP, 커뮤니케이션 규정 준수와 내부 위험 관리의 결과를 조사하려면 평가에 필요한 활동과 감사 데이터가 수집되어야 합니다.
@@ -33,7 +33,7 @@ permalink: /labs/security/risk-detection/
 ## <span class="step-kicker">Step 2</span> Teams DLP로 메시지 제한과 경고 확인
 {: #step-2}
 
-Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 걸릴 수 있습니다. 수업에서는 **정책을 직접 만들고**, 메시지 차단과 경고는 **미리 적용된 교육용 정책**으로 확인하세요. [Microsoft Learn · Teams DLP 정책 전파](https://learn.microsoft.com/ko-kr/purview/dlp-microsoft-teams#add-microsoft-teams-as-a-location-to-existing-dlp-policies)
+Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 걸릴 수 있습니다. 실습에서는 **정책을 직접 만들고**, 메시지 차단과 경고는 **미리 적용된 교육용 정책**으로 확인하세요. [Microsoft Learn · Teams DLP 정책 전파](https://learn.microsoft.com/ko-kr/purview/dlp-microsoft-teams#add-microsoft-teams-as-a-location-to-existing-dlp-policies)
 
 ### 1. 사용자 지정 정책과 Teams 위치 선택
 
@@ -59,7 +59,7 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 ### 3. 미리 적용된 정책으로 차단과 경고 확인
 
-교육용 정책이 미리 적용된 테스트 계정으로 Teams 실습 채팅을 여세요. 먼저 일반 문장을 보내고, 이어 **교육용 가상 카드 번호**가 든 메시지를 보내세요. 원본 사례에서는 Teams가 민감 정보 유형을 표시하며 메시지를 제한했습니다. 이 실습에서 확인하는 동작은 **Teams 메시지 전송 제한**입니다. Teams로 공유한 문서 자체에 대한 DLP는 그 파일이 저장된 SharePoint 또는 OneDrive 위치의 정책도 확인합니다. Microsoft 365 Copilot 및 Copilot Chat 위치의 프롬프트 처리 정책은 해당 채널에서 별도로 검증합니다. [Microsoft Learn · Microsoft 365 Copilot용 DLP](https://learn.microsoft.com/ko-kr/purview/dlp-microsoft365-copilot-location-learn-about)
+교육용 정책이 미리 적용된 테스트 계정으로 Teams 실습 채팅을 여세요. 먼저 일반 문장을 보내고, 이어 **교육용 가상 카드 번호**가 든 메시지를 보내세요. Teams에서 **전송 제한 안내**와 감지된 정보 유형을 확인하세요. Teams로 공유한 파일에는 파일이 저장된 SharePoint 또는 OneDrive의 DLP 정책이 적용됩니다. Microsoft 365 Copilot과 Copilot Chat에서의 정책 적용 결과는 해당 앱에서 확인합니다. [Microsoft Learn · Microsoft 365 Copilot용 DLP](https://learn.microsoft.com/ko-kr/purview/dlp-microsoft365-copilot-location-learn-about)
 
 {% include figure.html file="dlp-tm-block.png" caption="Teams에서 신용 카드 번호 유형이 일치해 메시지를 제한한 결과" %}
 
@@ -80,7 +80,7 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 {% include figure.html file="cc-done.png" caption="커뮤니케이션 규정 준수 정책 생성 완료" %}
 
-원본 실습은 정책 활성화에 최대 1시간, 통신 포착 및 경고 생성에 최대 24시간이 걸릴 수 있다고 안내합니다. 실습 시간에는 기존에 수집한 교육용 상호작용으로 **정책 → 보류 중(Pending)** 항목을 열 수 있습니다. 검토자는 일치 조건, 프롬프트와 응답, 사용자 활동을 확인하고 **해결**, **에스컬레이션**, **태그**, **알림** 중 필요한 조치를 판단하세요. 이 정책의 결과는 검토 큐에서 확인합니다. [Microsoft Learn · 생성형 AI 상호작용 탐지](https://learn.microsoft.com/en-us/purview/communication-compliance-copilot)
+정책 활성화에는 최대 1시간, 대화 수집과 경고 생성에는 최대 24시간이 걸릴 수 있습니다. 결과를 기다리는 동안 **정책 → 보류 중(Pending)**에서 미리 수집한 실습 대화를 여세요. 정책 조건에 해당한 이유와 프롬프트·응답, 사용자 활동을 확인하고 **해결**, **에스컬레이션**, **태그**, **알림** 중 필요한 조치를 판단하세요. 검토 결과는 검토 목록에서 확인하세요. [Microsoft Learn · 생성형 AI 상호작용 탐지](https://learn.microsoft.com/en-us/purview/communication-compliance-copilot)
 
 {% include figure.html file="cc-result.png" caption="검토 대기열에서 감지된 에이전트 상호작용 확인" %}
 
@@ -89,13 +89,13 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 ### 1. 정책 템플릿과 적용 에이전트 검토
 
-**내부 위험 관리 → 정책**에서 **위험한 에이전트(Risky Agents)**를 확인하세요. 지원 라이선스와 서비스 준비가 갖춰진 테넌트에는 기본 정책이 있을 수 있습니다. 별도 기준이 필요하면 정책을 만들 수 있는 계정으로 **정책 만들기**를 열고 에이전트 전용 템플릿을 선택하세요. 경고 분석과 조사는 해당 IRM 분석가 또는 조사자 권한으로 진행합니다. [Microsoft Learn · 내부 위험 관리의 에이전트 모니터링](https://learn.microsoft.com/en-us/purview/insider-risk-management-monitoring-agents)
+**내부 위험 관리 → 정책**에서 **위험한 에이전트(Risky Agents)**를 확인하세요. 필요한 라이선스가 있고 서비스 설정을 마쳤다면 기본 정책이 표시됩니다. 별도 기준이 필요하면 정책을 만들 수 있는 계정으로 **정책 만들기**를 열고 에이전트 전용 템플릿을 선택하세요. 경고 분석과 조사는 해당 IRM 분석가 또는 조사자 권한으로 진행합니다. [Microsoft Learn · 내부 위험 관리의 에이전트 모니터링](https://learn.microsoft.com/en-us/purview/insider-risk-management-monitoring-agents)
 
 {% include figure.html file="slide-50.png" caption="내부 위험 관리에서 에이전트 정책 생성 시작" %}
 
 {% include figure.html file="slide-51.png" caption="에이전트 정책 템플릿 선택" %}
 
-이름과 설명에 사용 목적을 적고 계속합니다. **적용 에이전트**에서 실제 선택 가능한 범위를 확인하세요. 원본 환경에서는 **모든 에이전트**만 활성화돼 있어 정책 이름에 Demo가 있어도 테넌트 단위로 평가됐습니다. 이 경우 실습 화면에서 범위를 확인하고, 교육용 구성이 이미 적용된 경우 그 정책의 설정을 읽으세요.
+정책 이름과 설명을 입력하고 **적용 에이전트**에서 범위를 확인하세요. **모든 에이전트**가 선택되어 있으면 조직 전체의 에이전트에 적용됩니다. 실습용으로 설정된 정책을 사용하는 경우 같은 화면에서 적용 범위를 확인하세요.
 
 {% include figure.html file="slide-52.png" caption="에이전트 정책 이름과 설명 입력" %}
 
@@ -115,7 +115,7 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 {% include figure.html file="slide-57.png" caption="에이전트 정책의 이벤트 트리거 설정" %}
 
-트리거 임계값을 검토하세요. 원본은 실습 관찰을 위해 낮은 값부터 평가한 뒤 오탐을 보고 조정하는 예입니다. **표시기** 단계의 선택 수와 유형도 확인하세요. 선택 상태와 실제 수집 여부는 경고 및 활동 기록에서 각각 대조할 수 있습니다.
+트리거 임계값을 검토하세요. 예시에서는 낮은 임계값으로 먼저 평가하고, 정상 활동도 탐지되는지 확인한 뒤 조정합니다. **표시기**에서 선택한 지표와 실제 경고 및 활동 기록에 나타난 지표를 비교하세요.
 
 {% include figure.html file="slide-58a.png" caption="트리거 임계값 안내를 여는 위치" %}
 
@@ -133,7 +133,7 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 ### 3. 생성된 경고와 활동 증거 확인
 
-**내부 위험 관리 → 에이전트 경고**에서 대상 에이전트와 교육 중 기록한 시각을 기준으로 찾으세요. 원본은 경고 표시까지 최대 24시간이 걸릴 수 있다고 안내합니다. 경고를 열어 심각도와 위험 점수, 연관 지표, 관련 엔터티를 읽으세요.
+**내부 위험 관리 → 에이전트 경고**에서 실습 에이전트와 활동 시각으로 경고를 찾으세요. 경고가 표시되기까지 최대 24시간이 걸릴 수 있습니다. 경고를 열어 심각도, 위험 점수, 관련 지표와 계정 등 세부 정보를 확인하세요.
 
 {% include figure.html file="slide-64.png" caption="에이전트 경고를 찾아 여는 위치" %}
 
@@ -143,10 +143,10 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 {% include figure.html file="irm-3-3.png" caption="IRM 활동에서 프롬프트, 응답 및 민감 정보 증거 확인" %}
 
-## <span class="step-kicker">Step 5</span> DSPM에서 리스크와 활동 상세 확인
+## <span class="step-kicker">Step 5</span> DSPM에서 에이전트 위험과 활동 확인
 {: #step-5}
 
-**DSPM → 검색(Discover) → 앱 및 에이전트 → 에이전트**를 여세요. 목록에서 에이전트의 보호 상태와 위험 수준을 확인한 뒤 **에이전트 보고서**를 엽니다. 패널에서 활동량, 최근 사용, 사용자 수, 고위험 사용자의 이용을 기준으로 보고서 유형을 선택할 수 있습니다.
+**DSPM → 검색(Discover) → 앱 및 에이전트 → 에이전트**를 여세요. 목록에서 에이전트의 보호 상태와 위험 수준을 확인한 뒤 **에이전트 보고서**를 엽니다. 패널에서 활동량, 최근 사용, 사용자 수, 위험 수준이 높은 사용자의 활동을 기준으로 보고서 유형을 선택할 수 있습니다.
 
 {% include figure.html file="dspm-5-1.png" caption="DSPM의 에이전트 목록과 보고서 선택 패널" %}
 
@@ -176,4 +176,4 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 </details>
 
-[다음 실습 · 에이전트 리스크 기반 접근제어]({{ '/labs/security/risk-based-access/' | relative_url }})
+[다음 실습 · 위험 수준에 따른 에이전트 접근 제어]({{ '/labs/security/risk-based-access/' | relative_url }})

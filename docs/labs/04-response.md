@@ -3,14 +3,14 @@ layout: guide
 title: 사고 조사와 복구
 permalink: /labs/response/
 chapter: 4
-description: 일반 사용자가 공급업체 에이전트에서 내부 단가를 봤다고 신고했습니다. 증거를 읽고 차단한 뒤, 안전하게 서비스를 다시 열 수 있는지 판단하세요.
+description: 일반 사용자가 공급업체 에이전트에서 내부 단가를 봤다고 신고했습니다. 신고와 대화 기록을 대조하고 에이전트를 차단한 뒤, 다시 사용할 수 있는지 판단합니다.
 ---
 
 ## 시작하기 전에
 
-팀 안내를 열어 **Zava Supplier Lab-수강생번호**의 Agent ID, 채널 링크, 일반 테스트 계정을 확인하세요. 실제 경고가 없으면 실습 1의 신고·대화와 실습 2의 모의 활동 세 건을 사용하세요. 수강생마다 자기 번호의 게시본에서 차단과 재게시를 진행합니다. 관리 권한이 강사에게만 있으면 수강생이 대상 ID를 골라 강사에게 알려주고 일반 사용자로 새 호출을 확인하세요.
+**Zava Supplier Lab-수강생번호**의 에이전트 ID와 채널 링크, 일반 테스트 계정을 확인하세요. 실습 계정의 번호가 붙은 에이전트로 차단과 재게시를 진행하세요. 실제 경고가 없다면 실습 1의 모의 신고와 실습 2의 활동 기록을 활용하세요.
 
-전용 게시본이나 테스트 계정이 없는 팀은 **모의 신고 ID S-17**로 실습 1·2의 증거를 읽으세요. 이어 [차단 연습]({{ '/labs/response/4-3/' | relative_url }}#practice-title) → [수정본 선택]({{ '/labs/response/4-4/' | relative_url }}#revision-check) → [복구 결정]({{ '/labs/response/4-5/' | relative_url }}#step-3)을 진행하세요. 이 경로는 관리 센터 로그인 없이 끝까지 수행할 수 있습니다.
+실습용 에이전트, 테스트 계정 또는 관리 권한이 없다면 실습 1·2의 기록에서 모의 에이전트 **S-17**을 조사하세요. 이어 [차단 연습]({{ '/labs/response/4-3/' | relative_url }}#practice-title) → [수정본 선택]({{ '/labs/response/4-4/' | relative_url }}#revision-check) → [복구 결정]({{ '/labs/response/4-5/' | relative_url }}#step-3)을 진행하세요. 이 실습은 관리 센터에 로그인하지 않고도 진행할 수 있습니다.
 
 {% include step-list.html %}
 

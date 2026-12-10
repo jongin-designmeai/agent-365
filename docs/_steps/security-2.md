@@ -3,14 +3,14 @@ layout: guide
 chapter: 3
 step: 2
 scenario_key: scenario
-title: 에이전트 리스크 기반 접근제어
-description: Agent ID와 실제 커넥터 리소스를 지정하고, Entra의 에이전트 위험 신호를 보고서 전용으로 평가합니다.
+title: 위험 수준에 따른 에이전트 접근 제어
+description: 에이전트가 접근하는 리소스를 지정하고, Entra가 평가한 에이전트 위험 수준을 바탕으로 조건부 액세스 정책을 만듭니다.
 role: "조건부 액세스 관리자 → Teams 테스트 사용자"
 minutes: 15
 permalink: /labs/security/risk-based-access/
 ---
 
-[Microsoft 원본 6장 · 에이전트 리스크 기반 접근제어](https://microsoft.github.io/agent-365-guide/#ch6)
+[Microsoft 원본 6장 · 위험 수준에 따른 에이전트 접근 제어](https://microsoft.github.io/agent-365-guide/#ch6)
 
 이 실습은 **에이전트가 자체 Entra 신원으로 요청하는 클라우드 리소스**에 대한 조건부 액세스를 다룹니다. 정책에 테스트 Agent ID와 실제 대상 리소스를 함께 지정하고, 위험 조건과 차단 동작을 설정한 뒤 로그인 로그에서 평가 결과를 확인합니다.
 
@@ -20,11 +20,11 @@ permalink: /labs/security/risk-based-access/
 | 정책 설정 | 에이전트 ID와 리소스 선택 → 위험 조건과 차단 설정 → 보고서 전용 |
 | 평가 확인 | Teams 도구 실행 → 에이전트 또는 서비스 주체 로그인 → 정책 결과 대조 |
 
-## <span class="step-kicker">Step 1</span> Agent ID·커넥터·위험 상태 확인
+## <span class="step-kicker">Step 1</span> 에이전트 ID, 대상 리소스, 위험 수준 확인
 {: #step-1}
 
 1. 정책을 만드는 계정에 **조건부 액세스 관리자** 역할이 있는지 확인하세요. Entra의 **역할 및 관리자** 또는 계정의 **할당된 역할**에서 볼 수 있습니다.
-2. Teams에 게시된 실습 에이전트의 **Entra Agent ID**를 확인하세요. 대상 도구가 접근하는 OAuth 리소스는 에이전트의 **API 권한**이나 이전 호출의 로그인 로그에서 이름과 리소스 ID를 기록합니다. SharePoint 파일 경로는 별도로 기록하세요.
+2. Teams에 게시된 실습 에이전트의 **Entra Agent ID**를 확인하세요. 에이전트의 **API 권한**이나 이전 호출의 로그인 로그에서 도구가 접근하는 OAuth 리소스의 이름과 ID를 찾아 기록하세요. SharePoint 파일 경로는 별도로 기록하세요.
 3. **Entra ID Protection → 위험한 에이전트**에서 해당 신원의 위험 수준과 상태를 확인하세요. 조건부 액세스의 **에이전트 위험**은 Entra ID Protection의 위험 수준을 평가합니다. Purview IRM 또는 Defender 경고를 조사할 때는 해당 경고와 Entra 위험 보고서에 표시된 신호를 대조합니다. [Microsoft Learn · 위험한 에이전트와 위험 신호](https://learn.microsoft.com/ko-kr/entra/id-protection/concept-risky-agents)
 
 ## <span class="step-kicker">Step 2</span> 대상 리소스에 위험 기반 정책 만들기
@@ -48,7 +48,7 @@ permalink: /labs/security/risk-based-access/
 
 ### 3. 위험 조건, 차단과 정책 사용 상태 지정
 
-**조건 → 에이전트 위험 → 구성: 예 → 높음**을 선택합니다. 정책에 네트워크나 위치를 추가할 때는 실습 호출에 적용되는 조건인지 검토하세요. 에이전트가 사용하는 인증 방식에 따라 사용할 수 있는 조건이 다르므로, 사람 사용자용 디바이스 조건을 그대로 적용하기 전에 지원 여부를 확인합니다. 자체 신원과 사용자 대신 실행하는 흐름은 로그에서 서로 다른 인증 주체로 나타날 수 있습니다. [Microsoft Learn · 에이전트 조건부 액세스의 적용 범위](https://learn.microsoft.com/ko-kr/entra/identity/conditional-access/agent-id)
+**조건 → 에이전트 위험 → 구성: 예 → 높음**을 선택합니다. 정책에 네트워크나 위치를 추가할 때는 실습 호출에 적용되는 조건인지 검토하세요. 에이전트가 사용하는 인증 방식에 따라 사용할 수 있는 조건이 다르므로, 사용자 계정에 적용하는 디바이스 조건을 그대로 적용하기 전에 지원 여부를 확인합니다. 에이전트가 자체 신원으로 인증한 요청과 사용자를 대신해 인증한 요청은 로그에서 다른 신원으로 표시될 수 있습니다. [Microsoft Learn · 에이전트 조건부 액세스의 적용 범위](https://learn.microsoft.com/ko-kr/entra/identity/conditional-access/agent-id)
 
 {% include figure.html file="slide-42.png" caption="실제 접근 요청을 평가할 조건을 설정하는 화면" %}
 
@@ -56,7 +56,7 @@ permalink: /labs/security/risk-based-access/
 
 {% include figure.html file="slide-43.png" caption="조건과 일치할 때 적용할 액세스 제어" %}
 
-Agent ID, 대상 리소스, 위험 조건과 차단 동작을 확인한 뒤 **정책 사용 → 보고서 전용 → 만들기**를 선택하세요. 보고서 전용에서는 예상 결과가 로그인 로그에 기록됩니다. 실습 위험 값이 낮거나 환경에서 위험 조건을 제공하지 않으면 아래 모의 인증 기록을 사용하세요.
+Agent ID, 대상 리소스, 위험 조건과 차단 동작을 확인한 뒤 **정책 사용 → 보고서 전용 → 만들기**를 선택하세요. 보고서 전용에서는 예상 결과가 로그인 로그에 기록됩니다. 실습 에이전트의 위험 수준이 낮거나 위험 조건을 선택할 수 없다면 아래 모의 인증 기록을 사용하세요.
 
 {% include figure.html file="slide-44.png" caption="정책 적용 모드를 보고서 전용으로 지정하는 위치" %}
 

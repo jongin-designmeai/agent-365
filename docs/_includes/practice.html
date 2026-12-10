@@ -1,7 +1,7 @@
 {% assign exercise = site.data.practice[include.exercise] %}
 <section class="practice" aria-labelledby="practice-title">
   <h3 id="practice-title">{{ exercise.title | escape }}</h3>
-  <p>이 페이지에서만 진행하는 모의 실습입니다. {{ exercise.scenario | escape }}</p>
+  <p>{{ exercise.scenario | escape }}</p>
   <form hidden class="practice-form">
     {% for step in exercise.steps %}
       <fieldset {% unless forloop.first %}hidden{% endunless %}>

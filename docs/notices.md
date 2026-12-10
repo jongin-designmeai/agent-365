@@ -5,7 +5,7 @@ permalink: /notices/
 description: 화면 캡처, 제품 아이콘, 서체의 저작권과 이용 조건
 ---
 
-여기에 사용된 자료는 KOSS에서 진행하는 Microsoft 365 교육을 위해 활용되는 자료입니다.
+이 가이드는 KOSS의 Microsoft 365 교육 자료입니다.
 
 Microsoft 제품 화면과 아이콘의 저작권은 Microsoft Corporation에 있습니다. Screenshots used with permission from Microsoft. [Microsoft 화면 사용 안내](https://www.microsoft.com/en-us/legal/intellectualproperty/permissions) · [제품 아이콘 이용 조건](https://learn.microsoft.com/ko-kr/power-platform/guidance/icons)
 
