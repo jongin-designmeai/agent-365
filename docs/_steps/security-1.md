@@ -9,7 +9,7 @@ minutes: 25
 permalink: /labs/security/risk-detection/
 ---
 
-**DLP(Data Loss Prevention, 데이터 손실 방지)**는 민감 정보를 감지하고 정책에 따라 사용이나 공유를 제한합니다. 이 실습에서는 신용 카드 번호가 담긴 Teams 메시지의 전송을 차단합니다.
+**DLP(Data Loss Prevention, 데이터 손실 방지)**는 민감 정보를 감지하고 정책에 따라 사용이나 공유를 제한합니다. 이 실습에서는 신용 카드 번호가 담긴 Teams 메시지가 차단되는지 확인합니다.
 
 **DSPM(Data Security Posture Management, 데이터 보안 태세 관리)**은 데이터 보호 상태와 위험 활동을 모아 보여줍니다. 실습에서는 에이전트의 보호 상태와 위험한 상호작용을 확인합니다.
 
@@ -33,6 +33,8 @@ permalink: /labs/security/risk-detection/
 ## <span class="step-kicker">Step 2</span> Teams DLP로 메시지 제한과 경고 확인
 {: #step-2}
 
+Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 걸릴 수 있습니다. 수업에서는 **정책을 직접 만들고**, 메시지 차단과 경고는 **미리 적용된 교육용 정책**으로 확인하세요. [Microsoft Learn · Teams DLP 정책 전파](https://learn.microsoft.com/ko-kr/purview/dlp-microsoft-teams#add-microsoft-teams-as-a-location-to-existing-dlp-policies)
+
 ### 1. 사용자 지정 정책과 Teams 위치 선택
 
 **데이터 손실 방지 → 정책 → 정책 만들기**를 여세요. 정책 유형에서 **엔터프라이즈 애플리케이션 및 디바이스**를 선택하고 **사용자 지정** 템플릿으로 진행하세요. 정책 이름은 **사용자 지정 정책 - 수강생번호**로 입력하세요.
@@ -49,19 +51,19 @@ permalink: /labs/security/risk-detection/
 
 {% include figure.html file="dlp-tm-rule.png" caption="중요 정보 유형, 콘텐츠 제한 동작과 관리자 경고를 지정하는 화면" %}
 
-정책의 적용 위치와 사용자 범위를 대조한 뒤 **정책을 즉시 켭니다**를 사용할 수 있습니다. 차단까지 검증할 실습 계정에 이 모드를 적용하고, 완료 화면에서 정책 이름과 모드를 확인하세요. 정책이 전파되는 동안에는 아래 결과 화면을 읽어도 됩니다.
+정책의 적용 위치와 사용자 범위를 대조하세요. **정책을 즉시 켭니다**를 선택하면 전파가 끝난 뒤 대상 계정에 차단 규칙이 적용됩니다. 정책을 만들고 완료 화면에서 **사용자 지정 정책 - 수강생번호**와 선택한 모드를 확인하세요.
 
 {% include figure.html file="dlp-tm-mode.png" caption="DLP 정책의 적용 모드를 선택하는 화면" %}
 
 {% include figure.html file="dlp-tm-done.png" caption="Teams DLP 정책이 생성된 상태" %}
 
-### 3. 메시지 차단과 Purview 경고 대조
+### 3. 미리 적용된 정책으로 차단과 경고 확인
 
-같은 Teams 실습 채팅에서 먼저 일반 문장을 보내고, 이어 **교육용 가상 카드 번호**가 든 메시지를 보내세요. 원본 사례에서는 Teams가 민감 정보 유형을 표시하며 메시지를 제한했습니다. 이 실습에서 확인하는 동작은 **Teams 메시지 전송 제한**입니다. Teams로 공유한 문서 자체에 대한 DLP는 그 파일이 저장된 SharePoint 또는 OneDrive 위치의 정책도 확인합니다. Microsoft 365 Copilot 및 Copilot Chat 위치의 프롬프트 처리 정책은 해당 채널에서 별도로 검증합니다. [Microsoft Learn · Microsoft 365 Copilot용 DLP](https://learn.microsoft.com/ko-kr/purview/dlp-microsoft365-copilot-location-learn-about)
+교육용 정책이 미리 적용된 테스트 계정으로 Teams 실습 채팅을 여세요. 먼저 일반 문장을 보내고, 이어 **교육용 가상 카드 번호**가 든 메시지를 보내세요. 원본 사례에서는 Teams가 민감 정보 유형을 표시하며 메시지를 제한했습니다. 이 실습에서 확인하는 동작은 **Teams 메시지 전송 제한**입니다. Teams로 공유한 문서 자체에 대한 DLP는 그 파일이 저장된 SharePoint 또는 OneDrive 위치의 정책도 확인합니다. Microsoft 365 Copilot 및 Copilot Chat 위치의 프롬프트 처리 정책은 해당 채널에서 별도로 검증합니다. [Microsoft Learn · Microsoft 365 Copilot용 DLP](https://learn.microsoft.com/ko-kr/purview/dlp-microsoft365-copilot-location-learn-about)
 
 {% include figure.html file="dlp-tm-block.png" caption="Teams에서 신용 카드 번호 유형이 일치해 메시지를 제한한 결과" %}
 
-**데이터 손실 방지 → 경고**에서 해당 이벤트를 엽니다. 정책 이름 **사용자 지정 정책 - 수강생번호**, 감지된 정보 유형 **Credit Card Number**, 수행한 작업 **BlockAccess**와 **GenerateAlert**, 발생 시각을 대조하세요. 전송 제한과 경고가 각각 어디에 기록되는지 확인합니다.
+**데이터 손실 방지 → 경고**에서 해당 이벤트를 엽니다. 미리 적용된 교육용 정책 이름과 이벤트가 일치하는지 확인하세요. 감지된 정보 유형 **Credit Card Number**, 수행한 작업 **BlockAccess**와 **GenerateAlert**, 발생 시각을 대조하세요. 전송 제한과 경고가 각각 어디에 기록되는지 확인합니다.
 
 {% include figure.html file="dlp-tm-alert.png" caption="DLP 경고에서 일치 정책, 감지 유형과 수행한 작업을 확인" %}
 
