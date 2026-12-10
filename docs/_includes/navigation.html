@@ -10,7 +10,7 @@
         </a>
         <details class="chapter-disclosure"{% if page.chapter == chapter %} open{% endif %}>
           <summary class="chapter-toggle" aria-label="{{ lab.title | escape }} 실습 목록"></summary>
-          {% assign steps = site.steps | where: 'chapter', chapter | sort: 'step' %}
+          {% assign steps = site.steps | where: 'chapter', chapter | where_exp: 'item', 'item.listed != false' | sort: 'step' %}
           <ol class="side-steps">
             {% for item in steps %}
               <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>

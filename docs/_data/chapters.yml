@@ -19,7 +19,7 @@
 - id: 3
   title: 도구와 데이터 보호
   path: /labs/protection/
-  note: 에이전트 위험 탐지와 보호, SharePoint 공유, MCP 도구 권한, 민감도 레이블과 DLP
+  note: 에이전트 위험 탐지와 보호, Teams DLP, MCP 도구 권한
   scenario:
     title: "재무 에이전트의 위험 신호"
     quote: "“Teams에서 결제 정보가 든 메시지가 차단됐어요. 에이전트가 재무 리소스에 접근할 때도 제한할 수 있나요?”"

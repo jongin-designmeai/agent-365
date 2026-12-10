@@ -1,4 +1,4 @@
-{% assign steps = site.steps | where: 'chapter', page.chapter | sort: 'step' %}
+{% assign steps = site.steps | where: 'chapter', page.chapter | where_exp: 'item', 'item.listed != false' | sort: 'step' %}
 <h2>실습 목록</h2>
 <ol class="lesson-list">
   {% for item in steps %}

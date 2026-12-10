@@ -1,6 +1,6 @@
 {% assign steps = '' | split: '' %}
 {% for chapter in site.data.chapters %}
-  {% assign chapter_steps = site.steps | where: 'chapter', chapter.id | sort: 'step' %}
+  {% assign chapter_steps = site.steps | where: 'chapter', chapter.id | where_exp: 'item', 'item.listed != false' | sort: 'step' %}
   {% assign steps = steps | concat: chapter_steps %}
 {% endfor %}
 {% for item in steps %}
