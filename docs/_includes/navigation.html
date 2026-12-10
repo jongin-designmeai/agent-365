@@ -1,4 +1,5 @@
 <nav aria-label="워크숍 메뉴">
+  <a class="slides-link" href="{{ '/slides/' | relative_url }}"{% if page.url == '/slides/' %} aria-current="page"{% endif %}>슬라이드</a>
   <a class="home-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>실습 시작</a>
   <ol class="chapters">
     {% for lab in site.data.chapters %}
