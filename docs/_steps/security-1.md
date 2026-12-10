@@ -35,7 +35,7 @@ permalink: /labs/security/risk-detection/
 
 ### 1. 사용자 지정 정책과 Teams 위치 선택
 
-**데이터 손실 방지 → 정책 → 정책 만들기**를 여세요. 정책 유형에서 **엔터프라이즈 애플리케이션 및 디바이스**를 선택하고 **사용자 지정** 템플릿으로 진행하세요.
+**데이터 손실 방지 → 정책 → 정책 만들기**를 여세요. 정책 유형에서 **엔터프라이즈 애플리케이션 및 디바이스**를 선택하고 **사용자 지정** 템플릿으로 진행하세요. 정책 이름은 **사용자 지정 정책 - 수강생번호**로 입력하세요.
 
 {% include figure.html file="dlp-tm-type.png" caption="DLP 정책 생성에서 엔터프라이즈 애플리케이션과 사용자 지정 템플릿을 선택" %}
 
@@ -61,7 +61,7 @@ permalink: /labs/security/risk-detection/
 
 {% include figure.html file="dlp-tm-block.png" caption="Teams에서 신용 카드 번호 유형이 일치해 메시지를 제한한 결과" %}
 
-**데이터 손실 방지 → 경고**에서 해당 이벤트를 엽니다. 원본 사례의 정책 이름은 **Agent365-Guide-DLP-Teams**입니다. 자기 실습의 정책 이름, **Credit Card Number**, **BlockAccess**, **GenerateAlert**와 발생 시각을 대조하세요. 전송 제한과 경고가 각각 어디에 기록되는지 확인합니다.
+**데이터 손실 방지 → 경고**에서 해당 이벤트를 엽니다. 정책 이름 **사용자 지정 정책 - 수강생번호**, 감지된 정보 유형 **Credit Card Number**, 수행한 작업 **BlockAccess**와 **GenerateAlert**, 발생 시각을 대조하세요. 전송 제한과 경고가 각각 어디에 기록되는지 확인합니다.
 
 {% include figure.html file="dlp-tm-alert.png" caption="DLP 경고에서 일치 정책, 감지 유형과 수행한 작업을 확인" %}
 
