@@ -10,7 +10,7 @@
 - id: 2
   title: Microsoft Entra ID로 에이전트 신원과 권한 관리
   path: /labs/identity/
-  note: Agent ID 확인, 액세스 패키지 할당, 사용자 접근 제어, 에이전트 차단
+  note: Agent ID 확인, 보안 특성, 액세스 패키지, 사용자 접근 제어, 에이전트 차단
   scenario:
     title: "재무 에이전트의 권한과 사용 범위를 확인해 주세요"
     quote: "“재무 에이전트의 권한은 언제 끝나나요? 사외 접속을 제한하거나 문제가 생긴 게시본을 바로 막을 수도 있나요?”"
