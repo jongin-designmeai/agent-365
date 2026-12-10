@@ -24,7 +24,7 @@ permalink: /labs/security/risk-detection/
 ## <span class="step-kicker">Step 1</span> 감사 수집 준비
 {: #step-1}
 
-[Microsoft Purview](https://purview.microsoft.com/)의 **감사**에서 수집 상태를 확인하세요. 수집이 켜져 있으면 테스트 계정의 알려진 활동을 최근 시각으로 검색하세요. DLP, 커뮤니케이션 규정 준수와 내부 위험 관리의 결과를 조사하려면 평가에 필요한 활동과 감사 데이터가 수집되어야 합니다.
+[Microsoft Purview(https://purview.microsoft.com/)](https://purview.microsoft.com/)의 **감사**에서 수집 상태를 확인하세요. 수집이 켜져 있으면 테스트 계정의 알려진 활동을 최근 시각으로 검색하세요. DLP, 커뮤니케이션 규정 준수와 내부 위험 관리의 결과를 조사하려면 평가에 필요한 활동과 감사 데이터가 수집되어야 합니다.
 
 실습에 사용할 Teams 게시본, 일반 테스트 계정, Purview 정책 편집 계정과 검토자를 확인하세요. 각 활동의 시각과 정책 이름을 기록하면 이후 화면에서 같은 사례를 찾을 수 있습니다.
 
