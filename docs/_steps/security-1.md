@@ -1,7 +1,7 @@
 ---
 layout: guide
 chapter: 3
-step: 9
+step: 1
 title: 에이전트 리스크 탐지
 description: Teams DLP 차단, 커뮤니케이션 규정 준수 검토, 내부 위험 관리 경고와 DSPM을 확인합니다.
 role: "Purview 정책 관리자와 검토자 → Teams 테스트 사용자"

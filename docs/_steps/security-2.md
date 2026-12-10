@@ -1,7 +1,7 @@
 ---
 layout: guide
 chapter: 3
-step: 10
+step: 2
 title: 에이전트 리스크 기반 접근제어
 description: Agent ID와 실제 커넥터 리소스를 지정하고, Entra의 에이전트 위험 신호를 보고서 전용으로 평가합니다.
 role: "조건부 액세스 관리자 → Teams 테스트 사용자"

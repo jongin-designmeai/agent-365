@@ -1,7 +1,7 @@
 ---
 layout: guide
 chapter: 3
-step: 11
+step: 3
 title: 에이전트 런타임 보호
 description: Defender에서 Copilot Studio 보호를 확인하고, 실시간 보호 규칙과 경고·도구 호출 기록을 대조합니다.
 role: "애플리케이션·보안 관리자 → Power Platform 관리자 → 보안 분석가"
