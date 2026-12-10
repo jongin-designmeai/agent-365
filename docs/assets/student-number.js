@@ -10,7 +10,7 @@ const walker = document.createTreeWalker(document.querySelector("#main"), NodeFi
 
 while (walker.nextNode()) {
   const node = walker.currentNode;
-  if (/student번호@ikss\.kr|(?:Finance Insights|Zava Supplier Lab|재검토 필요)-수강생번호/.test(node.nodeValue)) {
+  if (/student번호@ikss\.kr|(?:Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access)-수강생번호/.test(node.nodeValue)) {
     personalizedNodes.push({ node, original: node.nodeValue });
   }
 }
@@ -20,7 +20,7 @@ function showStudentNumber(value) {
   for (const { node, original } of personalizedNodes) {
     node.nodeValue = number ? original
       .replaceAll("student번호@ikss.kr", "student" + number + "@ikss.kr")
-      .replaceAll(/(Finance Insights|Zava Supplier Lab|재검토 필요)-수강생번호/g, (_, name) => name + "-" + number) : original;
+      .replaceAll(/(Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access)-수강생번호/g, (_, name) => name + "-" + number) : original;
   }
   for (const { input, status } of numberForms) {
     input.value = number;
