@@ -70,7 +70,7 @@ article .student-number-controls button { color: var(--bg); background: var(--ac
 .rail { position: sticky; top: 18px; align-self: start; max-height: calc(100vh - 36px); overflow-y: auto; padding: 4px 16px 8px 16px; border-right: 1px solid var(--line); }
 .mobile-nav { display: none; }
 .rail a, .mobile-nav a { color: var(--text); text-decoration: none; }
-.home-link, .source-link, .survey-link { display: block; padding: 8px 12px; font-weight: 670; font-size: .92rem; border-radius: 8px; }
+.home-link, .source-link, .useful-info-link, .survey-link { display: block; padding: 8px 12px; font-weight: 670; font-size: .92rem; border-radius: 8px; }
 .chapters, .side-steps, .lesson-list { padding: 0; margin: 0; list-style: none; }
 .chapters { border-block: 1px solid var(--line); margin: 10px 0; padding: 10px 0; }
 .chapters > li { position: relative; }
