@@ -40,8 +40,7 @@
     <aside class="rail">{% include navigation.html %}</aside>
     <main id="main"{% if page.url == '/' %} class="landing"{% endif %}>
       {% if page.chapter %}
-        {% assign index = page.chapter | minus: 1 %}
-        {% assign chapter = site.data.chapters[index] %}
+        {% assign chapter = site.data.chapters | where: 'id', page.chapter | first %}
         {% if page.step == nil or page.step == 1 %}{% assign scenario = chapter.scenario %}{% endif %}
       {% endif %}
       {% if page.step %}
