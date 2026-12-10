@@ -2,14 +2,14 @@
 layout: guide
 chapter: 3
 step: 3
-title: 에이전트 실행 중 실시간 보호
+title: 에이전트 실시간 보호
 description: Defender에서 Copilot Studio 에이전트의 실시간 보호 규칙을 확인하고, 경고와 도구 호출 기록을 대조합니다.
 role: "애플리케이션·보안 관리자 → Power Platform 관리자 → 보안 분석가"
 minutes: 25
 permalink: /labs/security/runtime-protection/
 ---
 
-[Microsoft 원본 7장 · 에이전트 실행 중 실시간 보호](https://microsoft.github.io/agent-365-guide/#ch7)
+[Microsoft 원본 7장 · 에이전트 실시간 보호](https://microsoft.github.io/agent-365-guide/#ch7)
 
 Defender에 Agent 365 활동을 연결하고, Copilot Studio 에이전트의 실시간 보호 규칙과 탐지 증거를 확인합니다. Copilot Studio의 실시간 보호는 **표준 에이전트 하네스**에서 지원되며 에이전트가 **도구를 호출할 때** 검사합니다. 자동으로 연결된 환경에서는 연결 상태와 규칙을 먼저 확인하세요. 이전 방식으로 연결된 환경은 아래 **기존 연결 방식**에서 인증용 앱과 Power Platform 설정을 확인하세요. [Microsoft Learn · 실시간 보호의 적용 범위](https://learn.microsoft.com/ko-kr/defender-xdr/security-for-ai/ai-agent-real-time-protection#how-real-time-protection-works)
 
