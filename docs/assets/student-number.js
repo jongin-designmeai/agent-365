@@ -1,5 +1,6 @@
 const studentNumberKey = "agent365.studentNumber";
 const validStudentNumber = /^[0-9]+$/;
+const personalizedStudentLabel = /((?:Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access|Financial-Insights-Demo-Block)-|Classification)수강생번호/g;
 const numberForms = Array.from(document.querySelectorAll(".student-number-form"), (form) => ({
   form,
   input: form.elements.namedItem("student-number"),
@@ -10,7 +11,7 @@ const walker = document.createTreeWalker(document.querySelector("#main"), NodeFi
 
 while (walker.nextNode()) {
   const node = walker.currentNode;
-  if (/student번호@ikss\.kr|(?:Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access|Financial-Insights-Demo-Block)-수강생번호/.test(node.nodeValue)) {
+  if (node.nodeValue.includes("student번호@ikss.kr") || node.nodeValue.search(personalizedStudentLabel) !== -1) {
     personalizedNodes.push({ node, original: node.nodeValue });
   }
 }
@@ -20,7 +21,7 @@ function showStudentNumber(value) {
   for (const { node, original } of personalizedNodes) {
     node.nodeValue = number ? original
       .replaceAll("student번호@ikss.kr", "student" + number + "@ikss.kr")
-      .replaceAll(/(Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access|Financial-Insights-Demo-Block)-수강생번호/g, (_, name) => name + "-" + number) : original;
+      .replaceAll(personalizedStudentLabel, (_, prefix) => prefix + number) : original;
   }
   for (const { input, status } of numberForms) {
     input.value = number;
