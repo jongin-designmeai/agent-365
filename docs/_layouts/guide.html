@@ -41,7 +41,11 @@
     <main id="main"{% if page.url == '/' %} class="landing"{% endif %}>
       {% if page.chapter %}
         {% assign chapter = site.data.chapters | where: 'id', page.chapter | first %}
-        {% if page.step == nil or page.step == 1 %}{% assign scenario = chapter.scenario %}{% endif %}
+        {% if page.scenario_key %}
+          {% assign scenario = chapter[page.scenario_key] %}
+        {% elsif page.step == nil or page.step == 1 %}
+          {% assign scenario = chapter.scenario %}
+        {% endif %}
       {% endif %}
       {% if page.step %}
         <nav class="crumb" aria-label="현재 위치">
