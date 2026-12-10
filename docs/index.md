@@ -2,7 +2,7 @@
 layout: guide
 title: Agent 365 관리자 실습
 permalink: /
-description: Microsoft 원본의 리스크 탐지와 보호 실습을 먼저 진행하고, 에이전트 배포·권한 관리·데이터 보호·사고 대응으로 이어갑니다.
+description: 에이전트 배포와 권한 관리부터 도구와 데이터 보호, 리스크 탐지, 사고 대응까지 실습합니다.
 ---
 
 ## 실습 계정 확인

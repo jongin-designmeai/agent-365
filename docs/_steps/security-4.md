@@ -1,7 +1,7 @@
 ---
 layout: guide
-chapter: 5
-step: 4
+chapter: 3
+step: 12
 title: 에이전트 트래픽 모니터링
 description: 테스트 환경에서 Global Secure Access를 연결하고 Gen AI 인사이트의 MCP 요청과 응답을 대조합니다.
 role: "Power Platform 관리자 → Global Secure Access 관리자 또는 로그 읽기 권한자"
