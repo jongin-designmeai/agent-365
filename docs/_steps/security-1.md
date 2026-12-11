@@ -59,6 +59,8 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 ### 3. 미리 적용된 정책으로 차단과 경고 확인
 
+카드번호 일부를 가린 샘플 문서입니다. <a href="{{ '/assets/credit-card-information-sample.docx' | relative_url }}" download="신용카드 정보 관리 문서.docx">신용카드 정보 관리 문서 다운로드 (.docx)</a>
+
 교육용 정책이 미리 적용된 테스트 계정으로 Teams 실습 채팅을 여세요. 먼저 일반 문장을 보내고, 이어 **교육용 가상 카드 번호**가 든 메시지를 보내세요. Teams에서 **전송 제한 안내**와 감지된 정보 유형을 확인하세요. Teams로 공유한 파일에는 파일이 저장된 SharePoint 또는 OneDrive의 DLP 정책이 적용됩니다. Microsoft 365 Copilot과 Copilot Chat에서의 정책 적용 결과는 해당 앱에서 확인합니다. [Microsoft Learn · Microsoft 365 Copilot용 DLP](https://learn.microsoft.com/ko-kr/purview/dlp-microsoft365-copilot-location-learn-about)
 
 {% include figure.html file="dlp-tm-block.png" caption="Teams에서 신용 카드 번호 유형이 일치해 메시지를 제한한 결과" %}
