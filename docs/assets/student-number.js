@@ -1,6 +1,6 @@
 const studentNumberKey = "agent365.studentNumber";
 const validStudentNumber = /^[0-9]+$/;
-const personalizedStudentLabel = /((?:Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access|Financial-Insights-Demo-Block)-|Classification|신용카드 감지_)수강생번호/g;
+const personalizedStudentLabel = /((?:Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access|Financial-Insights-Demo-Block|Agent Access Catalog(?: Package)?)-|Classification|신용카드 감지_)수강생번호/g;
 const numberForms = Array.from(document.querySelectorAll(".student-number-form"), (form) => ({
   form,
   input: form.elements.namedItem("student-number"),
