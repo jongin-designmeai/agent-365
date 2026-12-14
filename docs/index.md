@@ -5,6 +5,8 @@ permalink: /
 description: 에이전트를 배포하고 권한을 관리한 뒤, 도구와 데이터를 보호하고 보안 사고에 대응합니다.
 ---
 
+<a id="guide-download" class="start-link" href="{{ '/assets/agent-365-lab-guide.pdf' | relative_url }}?v={{ site.github.build_revision }}" download="Agent 365 실습 가이드.pdf">실습 가이드 다운로드 (PDF)</a>
+
 ## 실습 계정 확인
 {: #before-you-start}
 
