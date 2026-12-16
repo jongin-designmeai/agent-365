@@ -158,13 +158,22 @@ dialog::backdrop { background: rgb(9 14 33 / .84); }
 .lesson-list a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 15px; }
 .reading-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
   padding-inline-start: 0;
+  container-type: inline-size;
 }
 .reading-list li { margin: 0; }
-.reading-list a { height: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
-.reading-list .hint { margin-top: .25em; line-height: 1.5; }
+.reading-list a { grid-template-columns: minmax(0, 1fr) auto; }
+.reading-list a > span:first-child {
+  display: grid;
+  gap: .2rem 1rem;
+  align-items: baseline;
+}
+.reading-list .hint { line-height: 1.5; }
+@container (min-width: 40rem) {
+  .reading-list a > span:first-child { grid-template-columns: 13rem minmax(0, 1fr); }
+}
 .number { display: inline-grid; place-items: center; min-width: 46px; background: var(--hint); border-radius: 7px; padding: 4px; font-weight: 740; }
 .lab-sequence li + li { margin-top: 10px; }
 .lab-sequence a { padding: 17px 15px; }
