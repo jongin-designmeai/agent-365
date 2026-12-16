@@ -156,6 +156,15 @@ dialog::backdrop { background: rgb(9 14 33 / .84); }
 .lesson-list a:hover, .turn a:hover { background: var(--hint); border-color: var(--accent); }
 .lesson-list li { margin: 7px 0; padding: 0; }
 .lesson-list a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 15px; }
+.reading-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 12px;
+  padding-inline-start: 0;
+}
+.reading-list li { margin: 0; }
+.reading-list a { height: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+.reading-list .hint { margin-top: .25em; line-height: 1.5; }
 .number { display: inline-grid; place-items: center; min-width: 46px; background: var(--hint); border-radius: 7px; padding: 4px; font-weight: 740; }
 .lab-sequence li + li { margin-top: 10px; }
 .lab-sequence a { padding: 17px 15px; }
