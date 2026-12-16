@@ -172,7 +172,7 @@ dialog::backdrop { background: rgb(9 14 33 / .84); }
 }
 .reading-list .hint { line-height: 1.5; }
 @container (min-width: 40rem) {
-  .reading-list a > span:first-child { grid-template-columns: 13rem minmax(0, 1fr); }
+  .reading-list a > span:first-child { grid-template-columns: minmax(15.5rem, max-content) minmax(0, 1fr); }
 }
 .number { display: inline-grid; place-items: center; min-width: 46px; background: var(--hint); border-radius: 7px; padding: 4px; font-weight: 740; }
 .lab-sequence li + li { margin-top: 10px; }
