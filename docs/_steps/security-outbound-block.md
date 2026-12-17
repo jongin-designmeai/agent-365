@@ -52,9 +52,15 @@ permalink: /labs/security/outbound-blocking/
 
 {% include network-value.html field="open-meteo-block-policy" label="정책 이름" %}
 
-1. Entra 관리 센터에서 **전역 보안 액세스 → 보안 → 웹 콘텐츠 필터링 정책 → 정책 만들기**를 열고 복사한 이름을 입력하세요.
-2. 규칙에 실습용 이름을 입력하고, 규칙의 **작업**을 **차단(Block)**으로 선택하세요. 대상 유형은 **FQDN**을 고르고 **`open-meteo.caseyjhand.com`**을 입력하세요. FQDN에는 `https://`나 `/mcp`를 넣지 않습니다. 정책을 검토하고 만드세요. [Microsoft Learn · 웹 콘텐츠 필터링 규칙](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#create-a-web-content-filtering-policy)
-3. **보안 → 보안 프로필 → 기본 프로필(Baseline profile) → 편집 → 정책 연결 → 기존 정책**에서 방금 만든 정책을 추가하고 저장하세요. 이 실습에서 만든 정책 이름을 기록해 두세요. [Microsoft Learn · 기본 프로필에 정책 연결](https://learn.microsoft.com/en-us/power-platform/admin/security/secure-web-ai-gateway-agents#link-policies-to-the-baseline-profile)
+Entra 관리 센터에서 **전역 보안 액세스 → 보안 → 웹 콘텐츠 필터링 정책 → 정책 만들기**를 여세요. **기본** 탭에서 위의 정책 이름을 입력하고, **작업**을 **Block(차단)**으로 선택한 뒤 **다음**을 누르세요.
+
+{% include figure.html file="gsa-open-meteo-policy-basics.png" caption="기본 탭에서 정책 이름과 Block을 지정하는 위치입니다. 캡처의 이름은 예시이며 실습에서는 위에서 복사한 이름을 사용하세요." credit="workshop" %}
+
+**정책 규칙 → 규칙 추가**를 누르세요. 이름은 `open-meteo`, 대상 유형은 **FQDN**, 대상은 **`open-meteo.caseyjhand.com`**을 입력한 뒤 **추가**를 누르세요. FQDN에는 `https://`나 `/mcp`를 넣지 않습니다. 다음 화면에서 설정을 검토한 뒤 정책을 만드세요. [Microsoft Learn · 웹 콘텐츠 필터링 규칙](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#create-a-web-content-filtering-policy)
+
+{% include figure.html file="gsa-open-meteo-policy-rule.png" caption="규칙 추가에서 Open-Meteo의 FQDN을 입력하고 추가하는 위치" credit="workshop" %}
+
+**보안 → 보안 프로필 → 기본 프로필(Baseline profile) → 편집 → 정책 연결 → 기존 정책**에서 방금 만든 정책을 추가하고 저장하세요. 이 실습에서 만든 정책 이름을 기록해 두세요. [Microsoft Learn · 기본 프로필에 정책 연결](https://learn.microsoft.com/en-us/power-platform/admin/security/secure-web-ai-gateway-agents#link-policies-to-the-baseline-profile)
 
 ## <span class="step-kicker">Step 4</span> 차단 결과를 확인하고 원복
 {: #step-4}
