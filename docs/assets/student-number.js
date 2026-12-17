@@ -64,10 +64,9 @@ if (publicIP) {
     publicIP.setAttribute("aria-invalid", String(invalid));
     status.textContent = invalid
       ? "ip.pe.kr에서 확인한 공인 IPv4 주소만 입력하세요. /32는 빼세요."
-      : valid ? "IP 범위와 로그인 기록을 비교할 주소에 반영했습니다."
+      : valid ? "입력한 주소를 IP 범위와 Step 2에 반영했습니다."
         : "주소를 입력하면 IP 범위에 /32가 자동으로 붙습니다.";
     showNetworkValue("live-range", valid && ip + "/32", "공인 IPv4 주소를 입력하세요");
-    showNetworkValue("live-ip", valid && ip, "Step 1에서 공인 IPv4 주소를 입력하세요");
     for (const reference of document.querySelectorAll("[data-lab-ip]")) {
       reference.textContent = valid ? ip : "Step 1의 공인 IP";
     }
