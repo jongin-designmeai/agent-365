@@ -16,7 +16,7 @@ description: 에이전트를 배포하고 권한을 관리한 뒤, 도구와 데
 
 {% include student-number-form.html input_id="student-number-inline" %}
 
-실습 계정 **student번호@ikss.kr** · 재무 에이전트 **Finance Insights-수강생번호** · 사고 대응 에이전트 **Zava Supplier Lab-수강생번호**
+실습 계정 **student번호@ikss.kr** · 재무 에이전트 **Finance Insights-수강생번호**
 
 ## 실습 순서
 {: #lab-sequence}
