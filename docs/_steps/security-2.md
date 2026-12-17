@@ -1,7 +1,7 @@
 ---
 layout: guide
 chapter: 3
-step: 2
+step: 4
 scenario_key: scenario
 title: 위험 수준에 따른 에이전트 접근 제어
 description: 에이전트가 접근하는 리소스를 지정하고, Entra가 평가한 에이전트 위험 수준을 바탕으로 조건부 액세스 정책을 만듭니다.

@@ -1,7 +1,8 @@
 ---
 layout: guide
 chapter: 3
-step: 1
+step: 3
+show_chapter_scenario: false
 title: 에이전트 위험 탐지
 description: Purview에서 Teams 메시지 차단 결과를 확인하고, 커뮤니케이션 규정 준수와 내부 위험 관리 경고, DSPM의 에이전트 활동을 살펴봅니다.
 role: "Purview 정책 관리자와 검토자 → Teams 테스트 사용자"

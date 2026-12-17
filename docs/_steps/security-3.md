@@ -1,7 +1,7 @@
 ---
 layout: guide
 chapter: 3
-step: 3
+step: 5
 title: 에이전트 실시간 보호
 description: Defender에서 Copilot Studio 에이전트의 실시간 보호 규칙을 확인하고, 경고와 도구 호출 기록을 대조합니다.
 role: "애플리케이션·보안 관리자 → Power Platform 관리자 → 보안 분석가"

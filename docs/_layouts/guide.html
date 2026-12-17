@@ -43,8 +43,10 @@
         {% assign chapter = site.data.chapters | where: 'id', page.chapter | first %}
         {% if page.scenario_key %}
           {% assign scenario = chapter[page.scenario_key] %}
-        {% elsif page.step == nil or page.step == 1 %}
-          {% assign scenario = chapter.scenario %}
+        {% elsif page.show_chapter_scenario != false %}
+          {% if page.step == nil or page.step == 1 %}
+            {% assign scenario = chapter.scenario %}
+          {% endif %}
         {% endif %}
       {% endif %}
       {% if page.step %}
