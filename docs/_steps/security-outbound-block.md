@@ -18,7 +18,7 @@ permalink: /labs/security/outbound-blocking/
 ## <span class="step-kicker">Step 1</span> 트래픽 전달과 MCP 연결 준비
 {: #step-1}
 
-1. [Power Platform 관리 센터](https://admin.powerplatform.microsoft.com/)에서 **보안 → ID 및 액세스 → 에이전트에 대한 전역 보안 액세스**를 여세요. 기존 **Finance Insights-수강생번호**가 있는 전용 실습 환경을 선택하고 **설정 → 사용**을 켜고 저장하세요.
+1. [Power Platform 관리 센터](https://admin.powerplatform.microsoft.com/)에서 **보안 → ID 및 액세스 → 에이전트에 대한 전역 보안 액세스**를 여세요. 기존 **Finance Insights-수강생번호**가 있는 전용 실습 환경을 선택하세요. 정리할 때 되돌릴 수 있도록 현재 전달 설정을 기록하고, 꺼져 있으면 **설정 → 사용**을 켜고 저장하세요.
 2. 환경에서 전에 만들었던 사용자 지정 커넥터를 사용하는 경우, 전달 설정을 켠 뒤 해당 커넥터를 편집하고 저장하세요. [Microsoft Learn · 환경별 트래픽 전달과 기존 연결](https://learn.microsoft.com/en-us/power-platform/admin/security/secure-web-ai-gateway-agents#enable-network-controls-for-copilot-studio-agents)
 3. [Copilot Studio](https://copilotstudio.microsoft.com/)에서 같은 환경의 **Finance Insights-수강생번호 → 도구 → 도구 추가**를 여세요. 실습 3-1에서 추가한 Open-Meteo가 이미 연결되어 있으면 그대로 사용하세요. 검색 결과에서 찾을 수 없으면 아래 절차로 직접 등록하세요.
 
@@ -74,3 +74,11 @@ Entra 관리 센터에서 **전역 보안 액세스 → 보안 → 웹 콘텐츠
 | 정책 연결 해제 후 Open-Meteo | 새 요청의 도구 호출 성공 및 허용 기록 |
 
 검증이 끝나면 **기본 프로필에서 이 실습용 정책의 연결만 해제하고 저장**하세요. Open-Meteo를 다시 호출해 복구된 것을 확인합니다. 위 표는 기대 결과입니다. 실제 평가 결과는 실습 테넌트의 기록을 기준으로 비교하세요.
+
+## <span class="step-kicker">Step 5</span> 실습 리소스 정리
+{: #step-5}
+
+1. **실습용 차단 정책 삭제.** Step 4에서 기본 프로필의 정책 연결을 해제하고 Open-Meteo 호출이 복구된 것을 확인한 뒤, Entra 관리 센터의 **전역 보안 액세스 → 보안 → 웹 콘텐츠 필터링 정책(V1)**에서 Step 3에 만든 본인 수강생 번호의 정책을 삭제하세요. 기본 프로필과 정책 목록에서 해당 이름이 사라졌는지 확인하세요.
+2. **Finance Insights에서 실습용 Open-Meteo 도구 제거.** Step 1에서 이 에이전트에 Open-Meteo를 새로 추가했다면 **Copilot Studio → Finance Insights-수강생번호 → 도구 → Open-Meteo 옆 … → 삭제**를 선택하세요. 실습 중 변경한 구성을 게시했다면 제거한 뒤 다시 게시하세요. 실습 시작 전에 연결되어 있던 도구는 그대로 사용하세요. [Microsoft Learn · 에이전트에서 도구 삭제](https://learn.microsoft.com/en-us/microsoft-copilot-studio/copilot-plugins-enable-admin#delete-a-tool-from-your-agent)
+3. **직접 등록한 MCP 연결과 커넥터 삭제.** Step 1에서 URL로 직접 등록한 경우, 같은 환경의 [Power Apps](https://make.powerapps.com/)에서 이번 실습용 **연결**과 **사용자 지정 커넥터**를 찾으세요. 다른 에이전트나 앱, 흐름에서 사용하지 않는 것을 확인한 뒤 연결을 먼저 삭제하고, 이어서 **Open-Meteo MCP-수강생번호** 커넥터를 삭제하세요. [Microsoft Learn · 연결 삭제](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/add-manage-connections#update-or-delete-a-connection) · [Microsoft Learn · 사용자 지정 커넥터 삭제](https://learn.microsoft.com/en-us/azure/logic-apps/flow-from-logic-apps#delete-custom-connector-from-power-apps)
+4. **환경의 트래픽 전달 설정 복원.** Step 1에서 전달을 새로 켰고 다른 실습이나 에이전트에서 사용할 필요가 없으면, **Power Platform 관리 센터 → 보안 → ID 및 액세스 → 에이전트에 대한 전역 보안 액세스**에서 해당 환경의 설정을 실습 전 상태로 되돌리고 저장하세요.
