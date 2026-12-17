@@ -112,7 +112,7 @@ Power Platform 관리자 계정으로 **Power Platform 관리 센터 → 보안 
 
 ### 1. 경고와 활동 세부 정보 대조
 
-**사건 및 경고 → 경고**에서 교육용 경고를 여세요. 조회 기간과 경고 건수, 에이전트 악용이나 간접 프롬프트 인젝션처럼 표시된 탐지 범주를 확인합니다. 관련 활동에서 **시각, 에이전트 이름·ID, 플랫폼, 블루프린트 ID, 채널**을 읽으세요. 대화·요청·응답 ID, 요청 메시지, 도구 이름·유형·ID와 도구 출력이 보이면 같은 이벤트에서 확인합니다. MITRE ATLAS 전술·기술, OWASP 범주와 가능 원인 항목은 해당 경고의 탐지 분류를 읽는 데 사용합니다. 우측 패널의 심각도, 상태, 경고 ID와 위협 분류도 기록하세요. [Microsoft Learn · AI 에이전트 위협 탐지와 조사](https://learn.microsoft.com/ko-kr/defender-xdr/security-for-ai/ai-agent-detection-protection)
+**조사 및 응답 → 인시던트 & 알림 → 경고**에서 교육용 경고를 여세요. 조회 기간과 경고 건수, 에이전트 악용이나 간접 프롬프트 인젝션처럼 표시된 탐지 범주를 확인합니다. 관련 활동에서 **시각, 에이전트 이름·ID, 플랫폼, 블루프린트 ID, 채널**을 읽으세요. 대화·요청·응답 ID, 요청 메시지, 도구 이름·유형·ID와 도구 출력이 보이면 같은 이벤트에서 확인합니다. MITRE ATLAS 전술·기술, OWASP 범주와 가능 원인 항목은 해당 경고의 탐지 분류를 읽는 데 사용합니다. 우측 패널의 심각도, 상태, 경고 ID와 위협 분류도 기록하세요. [Microsoft Learn · AI 에이전트 위협 탐지와 조사](https://learn.microsoft.com/ko-kr/defender-xdr/security-for-ai/ai-agent-detection-protection)
 
 {% include figure.html file="rt-alerts.png" caption="Defender 경고 목록에서 에이전트 관련 탐지를 찾는 위치" %}
 
