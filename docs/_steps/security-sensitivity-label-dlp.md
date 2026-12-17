@@ -2,6 +2,7 @@
 layout: guide
 chapter: 3
 step: 7
+listed: false
 title: "민감도 레이블로 에이전트 답변 제한"
 description: "SharePoint의 협상 가격표에 민감도 레이블을 붙이고, Finance Insights가 답변에 협상 단가를 포함하는지 비교합니다."
 role: "Purview DLP 관리자 · Copilot Studio 에이전트 제작자"
