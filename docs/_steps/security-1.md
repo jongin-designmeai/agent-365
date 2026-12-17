@@ -49,6 +49,8 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 고급 규칙의 조건에 **콘텐츠에 중요한 정보 유형 포함 → 신용 카드 번호(Credit Card Number)**를 지정합니다. 작업으로 **Microsoft 365 위치의 콘텐츠 제한 또는 암호화 → 모든 사용자 차단**을 선택하고, 규칙 일치 시 관리자 경고가 생성되도록 설정하세요.
 
+{% include figure.html file="dlp-tm-credit-card-condition.png" caption="조건 추가 → 다음이 포함된 콘텐츠에서 중요 정보 유형으로 Credit Card Number를 선택하는 화면" credit="workshop" %}
+
 {% include figure.html file="dlp-tm-rule.png" caption="중요 정보 유형, 콘텐츠 제한 동작과 관리자 경고를 지정하는 화면" %}
 
 정책의 적용 위치와 사용자 범위를 대조하세요. **정책을 즉시 켭니다**를 선택하면 전파가 끝난 뒤 대상 계정에 차단 규칙이 적용됩니다. 정책을 만들고 완료 화면에서 **신용카드 감지_수강생번호**와 선택한 모드를 확인하세요.
