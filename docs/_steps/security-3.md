@@ -91,7 +91,11 @@ Power Platform 관리자 계정으로 **Power Platform 관리 센터 → 보안 
 
 {% include figure.html file="slide-76.png" caption="Defender의 실시간 보호 사용자 지정 규칙을 만드는 위치" %}
 
-규칙 이름, 설명, 활성 상태와 대상 범위를 확인합니다. 선택할 수 있는 탐지 유형을 확인하고, 적용 조치가 **감사** 또는 **차단** 중 무엇인지 검토한 뒤 저장하세요. 차단 동작은 정책과 실제 도구 호출이 지원 범위에서 일치할 때 평가됩니다.
+상단에서 **수강생 번호**를 적용한 뒤, 아래 이름을 복사해 Defender의 **규칙 이름**에 입력하세요.
+
+{% include network-value.html field="defender-runtime-rule" label="규칙 이름" %}
+
+설명, 활성 상태와 대상 범위를 확인합니다. 선택할 수 있는 탐지 유형을 확인하고, 적용 조치가 **감사** 또는 **차단** 중 무엇인지 검토한 뒤 저장하세요. 차단 동작은 정책과 실제 도구 호출이 지원 범위에서 일치할 때 평가됩니다.
 
 {% include figure.html file="slide-77.png" caption="실시간 보호 규칙의 이름과 범위 설정" %}
 

@@ -37,6 +37,7 @@ function showLabNetwork(number) {
   // Keep the real location and policy distinct from the simulation.
   showNetworkValue("live-location", number && "Agent 365 Live Location-" + number, prompt);
   showNetworkValue("live-policy", number && "Financial-Insights-Live-Block-" + number, prompt);
+  showNetworkValue("defender-runtime-rule", number && "Agent365-Guide-Demo-Runtime-Block-" + number, prompt);
 }
 
 function isPublicIPv4(ip) {
