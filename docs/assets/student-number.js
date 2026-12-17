@@ -89,6 +89,7 @@ function showStudentNumber(value) {
     input.value = number;
     status.textContent = "";
   }
+  window.dispatchEvent(new CustomEvent("workshop-student-number", { detail: number }));
 }
 
 try {
