@@ -11,7 +11,8 @@
   const packagePrefix = skillPrefix + "-plugin";
   const namesFor = (suffix) => ({
     plugin: "재무 검토 실습-" + suffix,
-    connector: "Microsoft Learn MCP-" + suffix,
+    connector: "Open-Meteo MCP-" + suffix,
+    echo: "Workshop Echo MCP-" + suffix,
     skill: skillPrefix + "-" + suffix,
     file: packagePrefix + "-" + suffix + ".zip",
   });
@@ -104,8 +105,10 @@
       manifest.id = await appIdFor(selected);
       manifest.name.short = names.plugin;
       manifest.name.full = names.plugin + " · Copilot Cowork 플러그인";
-      manifest.agentConnectors[0].id = "microsoft-learn-" + selected;
-      manifest.agentConnectors[0].displayName = names.connector;
+      for (const connector of manifest.agentConnectors) {
+        connector.id += "-" + selected;
+        connector.displayName += "-" + selected;
+      }
       manifest.agentSkills[0].folder = "./skills/" + names.skill;
       const zip = packageZip([
         ["manifest.json", encoder.encode(JSON.stringify(manifest, null, 2) + "\n")],
