@@ -1,6 +1,6 @@
 const studentNumberKey = "agent365.studentNumber";
 const validStudentNumber = /^[0-9]+$/;
-const personalizedStudentLabel = /((?:Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access|Financial-Insights-Demo-Block|Agent Access Catalog(?: Package)?|Agent 365 Security Group|Agent 365 Location)-|Classification|신용카드 감지_)수강생번호/g;
+const personalizedStudentLabel = /((?:Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access|Financial-Insights-(?:Demo|Live)-Block|Agent Access Catalog(?: Package)?|Agent 365 Security Group|Agent 365 (?:Live )?Location)-|Classification|신용카드 감지_)수강생번호/g;
 const numberForms = Array.from(document.querySelectorAll(".student-number-form"), (form) => ({
   form,
   input: form.elements.namedItem("student-number"),
@@ -26,10 +26,17 @@ function showNetworkValue(key, value, prompt) {
 
 function showLabNetwork(number) {
   const prompt = "상단에서 수강생 번호를 적용하세요";
-  // Keep the What If comparison address in TEST-NET-2, outside the public /32.
+  // Lab 2-4 uses two documentation networks. The last two digits also work for 00 and 07.
   const octet = 100 + Number(number.slice(-2));
+  const inside = number && "203.0.113." + octet;
   showNetworkValue("location", number && "Agent 365 Location-" + number, prompt);
+  showNetworkValue("range", number && inside + "/32", prompt);
+  showNetworkValue("inside", inside, prompt);
   showNetworkValue("outside", number && "198.51.100." + octet, prompt);
+
+  // Keep the real location and policy distinct from the simulation.
+  showNetworkValue("live-location", number && "Agent 365 Live Location-" + number, prompt);
+  showNetworkValue("live-policy", number && "Financial-Insights-Live-Block-" + number, prompt);
 }
 
 function isPublicIPv4(ip) {
@@ -57,12 +64,12 @@ if (publicIP) {
     publicIP.setAttribute("aria-invalid", String(invalid));
     status.textContent = invalid
       ? "ip.pe.kr에서 확인한 공인 IPv4 주소만 입력하세요. /32는 빼세요."
-      : valid ? "IP 범위와 Step 3의 What If 주소에 반영했습니다."
-        : "주소를 입력하면 IP 범위와 Step 3의 What If 주소에 자동으로 반영됩니다.";
-    showNetworkValue("range", valid && ip + "/32", "공인 IPv4 주소를 입력하세요");
-    showNetworkValue("inside", valid && ip, "Step 2에서 공인 IPv4 주소를 입력하세요");
+      : valid ? "IP 범위와 로그인 기록을 비교할 주소에 반영했습니다."
+        : "주소를 입력하면 IP 범위에 /32가 자동으로 붙습니다.";
+    showNetworkValue("live-range", valid && ip + "/32", "공인 IPv4 주소를 입력하세요");
+    showNetworkValue("live-ip", valid && ip, "Step 1에서 공인 IPv4 주소를 입력하세요");
     for (const reference of document.querySelectorAll("[data-lab-ip]")) {
-      reference.textContent = valid ? ip : "Step 2의 공인 IP";
+      reference.textContent = valid ? ip : "Step 1의 공인 IP";
     }
   }
   publicIP.addEventListener("input", updatePublicIP);
