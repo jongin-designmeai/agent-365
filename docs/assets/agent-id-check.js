@@ -27,7 +27,7 @@
       } else {
         message = matches
           ? "두 ID가 일치합니다. 요청 IP와 두 에이전트의 정책 결과도 확인하세요."
-          : "대상 ID를 확인할 수 없습니다. 정책을 보고서 전용으로 유지하세요.";
+          : "대상 ID를 확인할 수 없습니다. Step 5에서 Live 정책을 끄고 에이전트 ID를 다시 확인하세요.";
       }
     } else if (first && second) {
       message = matches ? "✅ 일치합니다" : "❌ 일치하지 않습니다";
