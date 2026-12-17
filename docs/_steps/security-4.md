@@ -18,7 +18,7 @@ permalink: /labs/security/traffic-monitoring/
 
 테넌트에서 **전역 보안 액세스** 라이선스와 온보딩 상태를 확인하세요. 실습에서는 Dataverse가 있는 전용 Power Platform 환경과 교육용 원격 MCP 도구를 사용합니다. 환경 연결을 변경할 계정에 필요한 **Power Platform 관리자**, **전역 보안 액세스 관리자(Global Secure Access Administrator)** 등의 권한을 확인하세요. [Microsoft Learn · Copilot Studio의 전역 보안 액세스](https://learn.microsoft.com/ko-kr/power-platform/admin/security/secure-web-ai-gateway-agents)
 
-**Power Platform 관리 센터 → 보안 → ID 및 액세스 → 에이전트에 대한 전역 보안 액세스**로 이동하세요.
+<a href="https://admin.powerplatform.microsoft.com/" target="_blank" rel="noopener noreferrer">Power Platform 관리 센터 열기 ↗</a>를 누르고, **보안 → ID 및 액세스 → 에이전트에 대한 전역 보안 액세스**로 이동하세요.
 
 {% include figure.html file="slide-82.png" caption="Power Platform 보안에서 에이전트에 대한 전역 보안 액세스 열기" %}
 
