@@ -112,6 +112,16 @@ code { background: var(--code); color: var(--text); font: 500 .90em/1.55 ui-mono
 .agent-id-field label { display: block; font-weight: 650; margin-bottom: .3rem; }
 .agent-id-field input { box-sizing: border-box; width: 100%; max-width: 42ch; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 7px; color: var(--text); background: var(--surface); font: .9em/1.5 ui-monospace, monospace; }
 .agent-id-result { padding: .65rem .85rem; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
+.network-setup { margin: 1em 0; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.network-setup label { display: block; font-weight: 700; }
+.network-setup input { width: min(100%, 22rem); margin: .35rem 0; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); font: inherit; }
+.network-setup input::placeholder { color: var(--muted); }
+.network-setup input[aria-invalid="true"] { border-color: var(--focus); }
+.network-setup input[aria-invalid="true"] + .hint { color: var(--focus); }
+.network-setup p { margin: .75rem 0 0; }
+.network-setup p:first-of-type { border-top: 1px solid var(--line); padding-top: .75rem; }
+[data-network-field] { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.network-setup [data-network-field] strong { min-width: 4em; }
 .copy-button { font: inherit; font-size: .85rem; font-weight: 650; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .25em .7em; cursor: pointer; }
 article blockquote, article details, .step-index { margin: 18px 0; padding: 11px 17px; background: var(--hint); border: 1px solid var(--line); border-radius: 9px; }
 article blockquote { border-inline-start: 4px solid var(--accent); }

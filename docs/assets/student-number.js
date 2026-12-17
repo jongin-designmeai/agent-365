@@ -16,28 +16,58 @@ while (walker.nextNode()) {
   }
 }
 
-const networkFields = document.querySelectorAll("[data-network-field]");
+function showNetworkValue(key, value, prompt) {
+  const field = document.querySelector('[data-network-field="' + key + '"]');
+  if (!field) return;
+  field.querySelector("code").textContent = value || prompt;
+  field.querySelector("span").hidden = !value;
+  field.querySelector("button").textContent = field.querySelector("strong").textContent + " 복사";
+}
 
 function showLabNetwork(number) {
-  if (!networkFields.length) return;
-
-  // The two account digits form the end of a valid IPv4 octet, including 00 and 07.
+  const prompt = "상단에서 수강생 번호를 적용하세요";
+  // Keep the What If comparison address in TEST-NET-2, outside the public /32.
   const octet = 100 + Number(number.slice(-2));
-  const inside = "203.0.113." + octet;
-  const values = {
-    location: "Agent 365 Location-" + number,
-    range: inside + "/32",
-    inside,
-    outside: "198.51.100." + octet,
-  };
+  showNetworkValue("location", number && "Agent 365 Location-" + number, prompt);
+  showNetworkValue("outside", number && "198.51.100." + octet, prompt);
+}
 
-  for (const field of networkFields) {
-    field.querySelector("code").textContent = number
-      ? values[field.dataset.networkField]
-      : "상단에서 수강생 번호를 적용하세요";
-    field.querySelector("span").hidden = !number;
-    field.querySelector("button").textContent = field.querySelector("strong").textContent + " 복사";
+function isPublicIPv4(ip) {
+  const parts = ip.split(".");
+  if (parts.length !== 4 || parts.some(part => !/^(0|[1-9]\d{0,2})$/.test(part) || Number(part) > 255)) return false;
+
+  // Exclude private, shared, local, documentation, benchmarking and reserved ranges.
+  const [a, b, c] = parts.map(Number);
+  return !(a === 0 || a === 10 || a === 127 || a >= 224 ||
+    (a === 100 && b >= 64 && b <= 127) ||
+    (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && (b === 168 || (b === 0 && (c === 0 || c === 2)) || (b === 88 && c === 99))) ||
+    (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) ||
+    (a === 203 && b === 0 && c === 113));
+}
+
+const publicIP = document.getElementById("lab-public-ip");
+if (publicIP) {
+  const status = document.getElementById("lab-ip-status");
+  function updatePublicIP() {
+    const ip = publicIP.value.trim();
+    const valid = isPublicIPv4(ip);
+    const invalid = ip !== "" && !valid;
+    publicIP.setAttribute("aria-invalid", String(invalid));
+    status.textContent = invalid
+      ? "ip.pe.kr에서 확인한 공인 IPv4 주소만 입력하세요. /32는 빼세요."
+      : valid ? "IP 범위와 Step 3의 What If 주소에 반영했습니다."
+        : "주소를 입력하면 IP 범위와 Step 3의 What If 주소에 자동으로 반영됩니다.";
+    showNetworkValue("range", valid && ip + "/32", "공인 IPv4 주소를 입력하세요");
+    showNetworkValue("inside", valid && ip, "Step 2에서 공인 IPv4 주소를 입력하세요");
+    for (const reference of document.querySelectorAll("[data-lab-ip]")) {
+      reference.textContent = valid ? ip : "Step 2의 공인 IP";
+    }
   }
+  publicIP.addEventListener("input", updatePublicIP);
+  window.addEventListener("pageshow", updatePublicIP);
+  updatePublicIP();
 }
 
 function showStudentNumber(value) {
