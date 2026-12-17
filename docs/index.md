@@ -30,3 +30,5 @@ description: 에이전트를 배포하고 권한을 관리한 뒤, 도구와 데
   </a></li>
 {% endfor %}
 </ol>
+
+{% include figure.html file="koss-training-events.png" caption="KOSS Microsoft 교육·행사 소식 신청 안내와 QR 코드" %}
