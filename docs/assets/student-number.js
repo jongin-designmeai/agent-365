@@ -38,6 +38,7 @@ function showLabNetwork(number) {
   showNetworkValue("live-location", number && "Agent 365 Live Location-" + number, prompt);
   showNetworkValue("live-policy", number && "Financial-Insights-Live-Block-" + number, prompt);
   showNetworkValue("defender-runtime-rule", number && "Agent365-Guide-Demo-Runtime-Block-" + number, prompt);
+  showNetworkValue("open-meteo-block-policy", number && "Agent365-Open-Meteo-Block-" + number, prompt);
 }
 
 function isPublicIPv4(ip) {
