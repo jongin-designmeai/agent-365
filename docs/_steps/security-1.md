@@ -69,6 +69,8 @@ Teams DLP 정책이 사용자 계정에 적용되기까지 **약 1시간**이 �
 
 **데이터 손실 방지 → 경고**에서 해당 이벤트를 엽니다. 미리 적용된 교육용 정책 이름과 이벤트가 일치하는지 확인하세요. 감지된 정보 유형 **Credit Card Number**, 수행한 작업 **BlockAccess**와 **GenerateAlert**, 발생 시각을 대조하세요. 전송 제한과 경고가 각각 어디에 기록되는지 확인합니다.
 
+{% include figure.html file="dlp-tm-alert-policy-details.png" caption="빨간 테두리 안에서 일치한 정책과 감지된 정보 유형을 확인하고, 바로 아래에서 BlockAccess와 GenerateAlert를 확인하세요." credit="workshop" %}
+
 {% include figure.html file="dlp-tm-alert.png" caption="DLP 경고에서 일치 정책, 감지 유형과 수행한 작업을 확인" %}
 
 ## <span class="step-kicker">Step 3</span> 커뮤니케이션 규정 준수에서 에이전트 상호작용 검토
