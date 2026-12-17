@@ -24,7 +24,7 @@ Defender에 Agent 365 활동을 연결하고, Copilot Studio 에이전트의 실
 ## <span class="step-kicker">Step 1</span> Defender에 Microsoft 365 활동 연결
 {: #step-1}
 
-Defender의 **설정 → AI 보안 → 시작**에서 **Microsoft 365 커넥터**를 여세요. 연결을 설정하려면 애플리케이션 관리자와 보안 관리자 역할이 필요합니다. [Microsoft Learn · Defender AI 보안 연결](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai)
+<a href="https://security.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft Defender 포털 열기 ↗</a>를 누르고, **설정 → AI 보안 → 시작**에서 **Microsoft 365 커넥터**를 여세요. 연결을 설정하려면 애플리케이션 관리자와 보안 관리자 역할이 필요합니다. [Microsoft Learn · Defender AI 보안 연결](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai)
 
 {% include figure.html file="slide-66a.png" caption="Defender AI 보안의 시작 메뉴" %}
 
