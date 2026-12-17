@@ -1,0 +1,7 @@
+<p data-network-field="{{ include.field }}">
+  <strong>{{ include.label }}</strong>
+  <code id="network-{{ include.field }}">상단에서 수강생 번호를 적용하세요</code>
+  <span hidden>
+    <button type="button" class="copy-button" data-copy-button data-copy-target="network-{{ include.field }}" data-copied="복사했습니다" data-copy-fallback="선택한 값을 복사하세요" aria-live="polite" hidden>{{ include.label }} 복사</button>
+  </span>
+</p>

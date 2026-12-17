@@ -1,6 +1,6 @@
 const studentNumberKey = "agent365.studentNumber";
 const validStudentNumber = /^[0-9]+$/;
-const personalizedStudentLabel = /((?:Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access|Financial-Insights-Demo-Block|Agent Access Catalog(?: Package)?|Agent 365 Security Group)-|Classification|신용카드 감지_)수강생번호/g;
+const personalizedStudentLabel = /((?:Finance Insights|Zava Supplier Lab|재검토 필요|Finance-Access|Financial-Insights-Demo-Block|Agent Access Catalog(?: Package)?|Agent 365 Security Group|Agent 365 Location)-|Classification|신용카드 감지_)수강생번호/g;
 const numberForms = Array.from(document.querySelectorAll(".student-number-form"), (form) => ({
   form,
   input: form.elements.namedItem("student-number"),
@@ -16,8 +16,33 @@ while (walker.nextNode()) {
   }
 }
 
+const networkFields = document.querySelectorAll("[data-network-field]");
+
+function showLabNetwork(number) {
+  if (!networkFields.length) return;
+
+  // The two account digits form the end of a valid IPv4 octet, including 00 and 07.
+  const octet = 100 + Number(number.slice(-2));
+  const inside = "203.0.113." + octet;
+  const values = {
+    location: "Agent 365 Location-" + number,
+    range: inside + "/32",
+    inside,
+    outside: "198.51.100." + octet,
+  };
+
+  for (const field of networkFields) {
+    field.querySelector("code").textContent = number
+      ? values[field.dataset.networkField]
+      : "상단에서 수강생 번호를 적용하세요";
+    field.querySelector("span").hidden = !number;
+    field.querySelector("button").textContent = field.querySelector("strong").textContent + " 복사";
+  }
+}
+
 function showStudentNumber(value) {
   const number = value && validStudentNumber.test(value) ? value : "";
+  showLabNetwork(number);
   for (const { node, original } of personalizedNodes) {
     node.nodeValue = number ? original
       .replaceAll("student번호@ikss.kr", "student" + number + "@ikss.kr")
